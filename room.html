@@ -202,6 +202,9 @@ html.modal .setup{margin:0;border:0;border-radius:0}
 .newroom[hidden]{display:none!important}
 .roomhead{display:flex;align-items:center;gap:6px}
 .roomhead .sp{flex:1}
+.roomhead{flex-wrap:nowrap;white-space:nowrap;min-width:0}
+.inv.icb{width:32px;height:32px;padding:0;display:inline-grid;place-items:center;flex:none}
+.inv.icb svg{display:block}
 .labrow2{display:flex;align-items:center;gap:8px}
 .subsh{display:flex;align-items:center;gap:6px}.subsh #bVoiceMe{margin-left:auto}
 #bVoiceMe[aria-pressed="false"]{background:#E6E9EE}
@@ -325,7 +328,7 @@ html.embed input.code{font-size:20px;min-height:36px}
   </div></section>
 
   <section id="vLobby" hidden><div class="setup">
-    <div class="roomhead"><button type="button" class="inv" id="bToList" aria-label="방을 열어 둔 채 목록으로">← Rooms</button><span class="small muted" id="lCodeLab"></span><span class="small" id="lPriv"></span><b class="codetxt" id="lCode"></b><span class="sp"></span><button type="button" class="inv del" id="bLeave">방 나가기</button><button type="button" class="inv del" id="bDelRoom">방 삭제</button><button type="button" id="bCopy" hidden></button></div>
+    <div class="roomhead"><button type="button" class="inv icb" id="bToList" aria-label="방을 열어 둔 채 목록으로" title="목록으로"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="small muted" id="lCodeLab"></span><span class="small" id="lPriv"></span><b class="codetxt" id="lCode"></b><span class="sp"></span><button type="button" class="inv del icb" id="bLeave" aria-label="방 나가기" title="방 나가기"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg></button><button type="button" class="inv del icb" id="bDelRoom" aria-label="방 삭제" title="방 삭제"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10 11v5M14 11v5"/></svg></button><button type="button" id="bCopy" hidden></button></div>
     <div class="opt"><span class="lab">주제</span><select id="sTopic"></select></div>
     <p class="motion" id="lMotion"></p>
     <div class="opt" id="lSumRow"><span class="lab">규칙</span><span class="small" id="lSum"></span></div>
