@@ -1,701 +1,1541 @@
 {
- "version": 1,
- "note": "슬라이드 그림: img = 문단 주제 사진(Openverse, CC0/PDM/CC BY), by·lic·url = 출처 표시, ic = 문장별 그림 단서",
+ "version": 2,
+ "note": "슬라이드 사진: 문장마다 1장 (Openverse CC0/PDM/CC BY). by·lic·url = 출처 표시",
  "items": {
   "pm01": {
-   "img": "lab/img/pm01.jpg",
-   "by": "flickingerbrad",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/56155476@N08/6660141777",
-   "ic": [
-    "💻 → 📈",
-    "🧩🧩 · 🙋 📖",
-    "🖥️ 🎯 → 🧑‍🎓😟",
-    "🤝 🌈 🏫"
+   "pics": [
+    {
+     "img": "lab/img/pm01.jpg",
+     "by": "flickingerbrad",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/56155476@N08/6660141777"
+    },
+    {
+     "img": "lab/img/pm01-1.jpg",
+     "by": "www.audio-luci-store.it",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/65304769@N05/7359296520"
+    },
+    {
+     "img": "lab/img/pm01-2.jpg",
+     "by": "USAG-Humphreys",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/31687107@N07/5510980198"
+    },
+    {
+     "img": "lab/img/pm01-3.jpg",
+     "by": "COD Newsroom",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/41431665@N07/16250280869"
+    }
    ]
   },
   "pm02": {
-   "img": "lab/img/pm02.jpg",
-   "by": "r.nial.bradshaw",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/33227787@N05/40420543211",
-   "ic": [
-    "📚📚📚 → 😣",
-    "⏳ 😩 → 🛌❌",
-    "📝 → 😴❌",
-    "📉📚 → 😌"
+   "pics": [
+    {
+     "img": "lab/img/pm02.jpg",
+     "by": "r.nial.bradshaw",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/33227787@N05/40420543211"
+    },
+    {
+     "img": "lab/img/pm02-1.jpg",
+     "by": "jazbeck",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/94631699@N00/8025692978"
+    },
+    {
+     "img": "lab/img/pm02-2.jpg",
+     "by": "Tobyotter",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/78428166@N00/5858067194"
+    },
+    {
+     "img": "lab/img/pm02-3.jpg",
+     "by": "nicoleta gramada",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/34364635@N03/3202483280"
+    }
    ]
   },
   "pm03": {
-   "img": "lab/img/pm03.jpg",
-   "by": "freestocks.org",
-   "lic": "cc0",
-   "url": "https://www.flickr.com/photos/135396164@N05/25574269621",
-   "ic": [
-    "📱 → ⚠️ 🧒",
-    "👀 ✨ → 🌀🧠",
-    "🖼️💅 → 😞",
-    "📱📱 → 💔 🙂⬇️"
+   "pics": [
+    {
+     "img": "lab/img/pm03.jpg",
+     "by": "freestocks.org",
+     "lic": "cc0",
+     "url": "https://www.flickr.com/photos/135396164@N05/25574269621"
+    },
+    {
+     "img": "lab/img/pm03-1.jpg",
+     "by": "geishaboy500",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/49503154413@N01/2737069336"
+    },
+    {
+     "img": "lab/img/pm03-2.jpg",
+     "by": "Nathan Csonka Photography",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/13180226@N06/4142738896"
+    },
+    {
+     "img": "lab/img/pm03-3.jpg",
+     "by": "John Christian Fjellestad",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/61494580@N07/16332945361"
+    }
    ]
   },
   "pm04": {
-   "img": "lab/img/pm04.jpg",
-   "by": "Newcastle Libraries",
-   "lic": "pdm",
-   "url": "https://www.flickr.com/photos/39821974@N06/4087074120",
-   "ic": [
-    "👔 → ⚖️",
-    "💰↔️💸 ⬇️ · 🥊❌",
-    "🏷️👟 😓 ⬇️",
-    "🤝 💙 🏫"
+   "pics": [
+    {
+     "img": "lab/img/pm04.jpg",
+     "by": "Newcastle Libraries",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/39821974@N06/4087074120"
+    },
+    {
+     "img": "lab/img/pm04-1.jpg",
+     "by": "blondinrikard",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/44093058@N06/14757791530"
+    },
+    {
+     "img": "lab/img/pm04-2.jpg",
+     "by": "robinsonsmay",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/25103209@N06/3017565988"
+    },
+    {
+     "img": "lab/img/pm04-3.jpg",
+     "by": "flickingerbrad",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/56155476@N08/6660136797"
+    }
    ]
   },
   "pm05": {
-   "img": "lab/img/pm05.jpg",
-   "by": "The Magic Tuba Pixie",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/34017082@N06/5341070317",
-   "ic": [
-    "🤖 → ⚙️📈",
-    "🔁 → ⏰ 🗂️",
-    "🏢 📄 → ✂️",
-    "⚡ 💡"
+   "pics": [
+    {
+     "img": "lab/img/pm05.jpg",
+     "by": "The Magic Tuba Pixie",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/34017082@N06/5341070317"
+    },
+    {
+     "img": "lab/img/pm05-1.jpg",
+     "by": "lejoe",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/21458229@N00/2236132379"
+    },
+    {
+     "img": "lab/img/pm05-2.jpg",
+     "by": "jurvetson",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/44124348109@N01/7408451314"
+    },
+    {
+     "img": "lab/img/pm05-3.jpg",
+     "by": "markhillary",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/56087830@N00/469861838"
+    }
    ]
   },
   "pm06": {
-   "img": "lab/img/pm06.jpg",
-   "by": "Nicholas_T",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/14922165@N00/7926699866",
-   "ic": [
-    "📜🌍 = ❗",
-    "🚫🏭 · 🌳💧",
-    "💨📏 → ⬇️",
-    "🩹🌎 · 🛡️❤️"
+   "pics": [
+    {
+     "img": "lab/img/pm06.jpg",
+     "by": "Nicholas_T",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/14922165@N00/7926699866"
+    },
+    {
+     "img": "lab/img/pm06-1.jpg",
+     "by": "tipiro",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/22739832@N07/4280887099"
+    },
+    {
+     "img": "lab/img/pm06-2.jpg",
+     "by": "why 137",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/78752351@N03/8464430910"
+    },
+    {
+     "img": "lab/img/pm06-3.jpg",
+     "by": "paul bica",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/99771506@N00/8239050838"
+    }
    ]
   },
   "pm07": {
-   "img": "lab/img/pm07.jpg",
-   "by": "Peter Mooney",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/25874444@N00/14521141912",
-   "ic": [
-    "🏃‍♂️🏃‍♀️ → 🌱",
-    "🏆 ⬆️⬆️",
-    "🧠🏅 → 💎",
-    "💪 ⏳ · 🧘"
+   "pics": [
+    {
+     "img": "lab/img/pm07.jpg",
+     "by": "Peter Mooney",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/25874444@N00/14521141912"
+    },
+    {
+     "img": "lab/img/pm07-1.jpg",
+     "by": "comedy_nose",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/23408922@N07/9320845849"
+    },
+    {
+     "img": "lab/img/pm07-2.jpg",
+     "by": "jdlasica",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/36521958135@N01/439387556"
+    },
+    {
+     "img": "lab/img/pm07-3.jpg",
+     "by": "dluders",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/42988571@N08/13917180197"
+    }
    ]
   },
   "pm08": {
-   "img": "lab/img/pm08.jpg",
-   "by": "Horia Varlan",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/10361931@N06/4273913228",
-   "ic": [
-    "🤝 → 🏆⬆️",
-    "💪 + 🩹",
-    "👥 💭💭💭 → 🧩",
-    "🧩🧩 → 💡"
+   "pics": [
+    {
+     "img": "lab/img/pm08.jpg",
+     "by": "Horia Varlan",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/10361931@N06/4273913228"
+    },
+    {
+     "img": "lab/img/pm08-1.jpg",
+     "by": "KJGarbutt",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/25187937@N05/14876744411"
+    },
+    {
+     "img": "lab/img/pm08-2.jpg",
+     "by": "flickingerbrad",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/56155476@N08/6660091767"
+    },
+    {
+     "img": "lab/img/pm08-3.jpg",
+     "by": "Rawpixel Ltd",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/147875007@N03/30849317747"
+    }
    ]
   },
   "pm09": {
-   "img": "lab/img/pm09.jpg",
-   "by": "kittenfc",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/53166026@N00/2684073750",
-   "ic": [
-    "🐭🧪 → ⚖️❓",
-    "🔬 ≠ 😢",
-    "🐭 → 💻",
-    "💡 = 🔬 + 💗"
+   "pics": [
+    {
+     "img": "lab/img/pm09.jpg",
+     "by": "kittenfc",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/53166026@N00/2684073750"
+    },
+    {
+     "img": "lab/img/pm09-1.jpg",
+     "by": "Seattle Municipal Archives",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/24256351@N04/3739366791"
+    },
+    {
+     "img": "lab/img/pm09-2.jpg",
+     "by": "Yutaka Tsutano",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/23208360@N07/4532962327"
+    },
+    {
+     "img": "lab/img/pm09-3.jpg",
+     "by": "chimpwithcan",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/188454520@N02/49902681012"
+    }
    ]
   },
   "pm10": {
-   "img": "lab/img/pm10.jpg",
-   "by": "DFID - UK Department for International Development",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/14214150@N02/8181907925",
-   "ic": [
-    "🗣️ = 🏛️",
-    "❓👑 · 🔍📜",
-    "📰 → 🕵️ 🙊❌",
-    "🔍 · ✅"
+   "pics": [
+    {
+     "img": "lab/img/pm10.jpg",
+     "by": "DFID - UK Department for International Development",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/14214150@N02/8181907925"
+    },
+    {
+     "img": "lab/img/pm10-1.jpg",
+     "by": "NavyMedicine",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/61270229@N05/52436959357"
+    },
+    {
+     "img": "lab/img/pm10-2.jpg",
+     "by": "Evil Erin",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/29333334@N06/3098610791"
+    },
+    {
+     "img": "lab/img/pm10-3.jpg",
+     "by": "NS Newsflash",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/62693815@N03/6277208304"
+    }
    ]
   },
   "pm11": {
-   "img": "lab/img/pm11.jpg",
-   "by": "John Christian Fjellestad",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/61494580@N07/6215349193",
-   "ic": [
-    "💸↕️ → 🔁😞",
-    "🚪🔒",
-    "🧒📚❌",
-    "⚖️🍞 → 📈🧗"
+   "pics": [
+    {
+     "img": "lab/img/pm11.jpg",
+     "by": "John Christian Fjellestad",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/61494580@N07/6215349193"
+    },
+    {
+     "img": "lab/img/pm11-1.jpg",
+     "by": "takomabibelot",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/38782010@N00/3489501131"
+    },
+    {
+     "img": "lab/img/pm11-2.jpg",
+     "by": "ishmael n. daro",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/93280928@N02/8480668550"
+    },
+    {
+     "img": "lab/img/pm11-3.jpg",
+     "by": "charles cars",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/92622665@N08/14662707635"
+    }
    ]
   },
   "pm12": {
-   "img": "lab/img/pm12.jpg",
-   "by": "comedy_nose",
-   "lic": "pdm",
-   "url": "https://www.flickr.com/photos/23408922@N07/3571102858",
-   "ic": [
-    "📝 → 🌀",
-    "💯💯 → 🤔❌",
-    "🧠📋 > 💡❌",
-    "🎨📚 → 🌱"
+   "pics": [
+    {
+     "img": "lab/img/pm12.jpg",
+     "by": "comedy_nose",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/23408922@N07/3571102858"
+    },
+    {
+     "img": "lab/img/pm12-1.jpg",
+     "by": "ecastro",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/30182398@N00/2447256778"
+    },
+    {
+     "img": "lab/img/pm12-2.jpg",
+     "by": "albertogp123",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/57280691@N02/5843577306"
+    },
+    {
+     "img": "lab/img/pm12-3.jpg",
+     "by": "Tobyotter",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/78428166@N00/4881256364"
+    }
    ]
   },
   "pm13": {
-   "img": "lab/img/pm13.jpg",
-   "by": "SeeMidTN.com (aka Brent)",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/94502827@N00/101527995",
-   "ic": [
-    "🚇 → 🚗🚗⬇️",
-    "🚌 → 🚗❌",
-    "🚆👥👥👥",
-    "💰 → 🛤️ · 🌫️⬇️"
+   "pics": [
+    {
+     "img": "lab/img/pm13.jpg",
+     "by": "SeeMidTN.com (aka Brent)",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/94502827@N00/101527995"
+    },
+    {
+     "img": "lab/img/pm13-1.jpg",
+     "by": "OregonDOT",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/28364885@N02/30359879204"
+    },
+    {
+     "img": "lab/img/pm13-2.jpg",
+     "by": "Daniel MacDonald",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/52095000@N00/5507895334"
+    },
+    {
+     "img": "lab/img/pm13-3.jpg",
+     "by": "travelourplanet.com",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/63503049@N03/9739472905"
+    }
    ]
   },
   "pm14": {
-   "img": "lab/img/pm14.jpg",
-   "by": "Clownfish",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/39457011@N00/278588185",
-   "ic": [
-    "☀️🌬️ → 🌡️⬇️",
-    "⛽⬇️",
-    "☀️🔲 → ⚡ 💨❌",
-    "🔄 → ♻️🌍"
+   "pics": [
+    {
+     "img": "lab/img/pm14.jpg",
+     "by": "Clownfish",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/39457011@N00/278588185"
+    },
+    {
+     "img": "lab/img/pm14-1.jpg",
+     "by": "Paul Lowry",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/10039026@N03/2770193028"
+    },
+    {
+     "img": "lab/img/pm14-2.jpg",
+     "by": "Lance Cheung",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/10278322@N02/3718169223"
+    },
+    {
+     "img": "lab/img/pm14-3.jpg",
+     "by": "vaxomatic",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/21881956@N05/2621890270"
+    }
    ]
   },
   "pm15": {
-   "img": "lab/img/pm15.jpg",
-   "by": "katerha",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/8489692@N03/5107789728",
-   "ic": [
-    "🧴 → ⚠️🌊",
-    "🧴⏳ → 🐢🐟",
-    "🐳 + 🧴 😵",
-    "🚫🥤 → 🐠🐚"
+   "pics": [
+    {
+     "img": "lab/img/pm15.jpg",
+     "by": "katerha",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/8489692@N03/5107789728"
+    },
+    {
+     "img": "lab/img/pm15-1.jpg",
+     "by": "skyseeker",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/40422902@N00/15736046478"
+    },
+    {
+     "img": "lab/img/pm15-2.jpg",
+     "by": "Kevin Krejci",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/48889057888@N01/4408273247"
+    },
+    {
+     "img": "lab/img/pm15-3.jpg",
+     "by": "USFWS Pacific",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/52133016@N08/53525289494"
+    }
    ]
   },
   "pm16": {
-   "img": "lab/img/pm16.jpg",
-   "by": "jurvetson",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/44124348109@N01/293584399",
-   "ic": [
-    "🚀 → ⏩🔧",
-    "🌌❓ → 💡",
-    "🚀 → 💧✨",
-    "💰 → 🎁 · 📚⬆️"
+   "pics": [
+    {
+     "img": "lab/img/pm16.jpg",
+     "by": "jurvetson",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/44124348109@N01/293584399"
+    },
+    {
+     "img": "lab/img/pm16-1.jpg",
+     "by": "jay8085",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/89649959@N00/95827689"
+    },
+    {
+     "img": "lab/img/pm16-2.jpg",
+     "by": "StuffNThings",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/40221692@N06/7749342258"
+    },
+    {
+     "img": "lab/img/pm16-3.jpg",
+     "by": "Elsie esq.",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/61132483@N00/9632767702"
+    }
    ]
   },
   "pm17": {
-   "img": "lab/img/pm17.jpg",
-   "by": "Spree2010",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/30098694@N02/4930763550",
-   "ic": [
-    "💻 → 🏔️🚧❌",
-    "🕒 📚",
-    "🏡🌄 → 🎓",
-    "🌐 → 🚪🚪 · ⚖️"
+   "pics": [
+    {
+     "img": "lab/img/pm17.jpg",
+     "by": "Spree2010",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/30098694@N02/4930763550"
+    },
+    {
+     "img": "lab/img/pm17-1.jpg",
+     "by": "cogdogblog",
+     "lic": "cc0",
+     "url": "https://www.flickr.com/photos/37996646802@N01/2194678510"
+    },
+    {
+     "img": "lab/img/pm17-2.jpg",
+     "by": "Queensland State Archives",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/60455048@N02/27478878946"
+    },
+    {
+     "img": "lab/img/pm17-3.jpg",
+     "by": "Shoshanah",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/68737200@N00/3630006893"
+    }
    ]
   },
   "pm18": {
-   "img": "lab/img/pm18.jpg",
-   "by": "chipgriffin",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/79336580@N00/2929898660",
-   "ic": [
-    "⚽ = 🧠💪🫶",
-    "🏃 → 🎯 · 💪",
-    "⚽👥 → 😣➡️😤",
-    "🧗 · 😊"
+   "pics": [
+    {
+     "img": "lab/img/pm18.jpg",
+     "by": "chipgriffin",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/79336580@N00/2929898660"
+    },
+    {
+     "img": "lab/img/pm18-1.jpg",
+     "by": "Simon_sees",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/39551170@N02/7188353595"
+    },
+    {
+     "img": "lab/img/pm18-2.jpg",
+     "by": "popofatticus",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/49503214348@N01/3961706236"
+    },
+    {
+     "img": "lab/img/pm18-3.jpg",
+     "by": "Guilherme Jófili",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/87971644@N00/5053031336"
+    }
    ]
   },
   "pm19": {
-   "img": "lab/img/pm19.jpg",
-   "by": "Images_of_Money",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/59937401@N07/5929478505",
-   "ic": [
-    "💰📚 → 💪🧒",
-    "⚖️⚠️ · 🪙➡️📦",
-    "📒 → 🛍️❌",
-    "🦶 · 🛡️🔮"
+   "pics": [
+    {
+     "img": "lab/img/pm19.jpg",
+     "by": "Images_of_Money",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/59937401@N07/5929478505"
+    },
+    {
+     "img": "lab/img/pm19-1.jpg",
+     "by": "Images_of_Money",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/59937401@N07/5930026346"
+    },
+    {
+     "img": "lab/img/pm19-2.jpg",
+     "by": "Conny Sandland",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/35470197@N08/3995641512"
+    },
+    {
+     "img": "lab/img/pm19-3.jpg",
+     "by": "frankieleon",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/23307937@N04/5638958705"
+    }
    ]
   },
   "pm20": {
-   "img": "lab/img/pm20.jpg",
-   "by": "CapeHatterasNPS",
-   "lic": "pdm",
-   "url": "https://www.flickr.com/photos/106602675@N05/51759287778",
-   "ic": [
-    "🙋 → 🫶🏘️",
-    "👀 → 😟👥",
-    "🏘️ → ⚖️❓",
-    "❤️⬆️ · 🗳️"
+   "pics": [
+    {
+     "img": "lab/img/pm20.jpg",
+     "by": "CapeHatterasNPS",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/106602675@N05/51759287778"
+    },
+    {
+     "img": "lab/img/pm20-1.jpg",
+     "by": "British Red Cross.",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/28884294@N04/4398796876"
+    },
+    {
+     "img": "lab/img/pm20-2.jpg",
+     "by": "bsabarnowl",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/10966541@N02/5960156750"
+    },
+    {
+     "img": "lab/img/pm20-3.jpg",
+     "by": "UC Davis Arboretum & Public Garden",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/47484186@N06/16610501859"
+    }
    ]
   },
   "pm21": {
-   "img": "lab/img/pm21.jpg",
-   "by": "www.readyelements.com",
-   "lic": "cc0",
-   "url": "https://www.flickr.com/photos/155753322@N06/43712541271",
-   "ic": [
-    "🔒 = ❗📱",
-    "📥📥📥 → 🙍‍♂️🔓",
-    "🏢 → 📢🎯",
-    "📜🔒 → 🛡️ · 🤝"
+   "pics": [
+    {
+     "img": "lab/img/pm21.jpg",
+     "by": "www.readyelements.com",
+     "lic": "cc0",
+     "url": "https://www.flickr.com/photos/155753322@N06/43712541271"
+    },
+    {
+     "img": "lab/img/pm21-1.jpg",
+     "by": "hisperati",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/40987321@N02/5580348753"
+    },
+    {
+     "img": "lab/img/pm21-2.jpg",
+     "by": "Wonderlane",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/71401718@N00/8202587566"
+    },
+    {
+     "img": "lab/img/pm21-3.jpg",
+     "by": "ninjaonelive",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/201415780@N07/53991906618"
+    }
    ]
   },
   "pm22": {
-   "img": "lab/img/pm22.jpg",
-   "by": "waylonscott",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/84648885@N04/7759798236",
-   "ic": [
-    "📺 → 🎮🧍",
-    "💬 → 🌀 ❓",
-    "📣🔊 → 🛒❌",
-    "📜 → 🚫🎭 · 🛡️👵"
+   "pics": [
+    {
+     "img": "lab/img/pm22.jpg",
+     "by": "waylonscott",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/84648885@N04/7759798236"
+    },
+    {
+     "img": "lab/img/pm22-1.jpg",
+     "by": "dullhunk",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/14829735@N00/7134877331"
+    },
+    {
+     "img": "lab/img/pm22-2.jpg",
+     "by": "Shlomi Fish",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/81969889@N00/3968828323"
+    },
+    {
+     "img": "lab/img/pm22-3.jpg",
+     "by": "D.C.Atty",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/22939124@N08/2598616119"
+    }
    ]
   },
   "pm23": {
-   "img": "lab/img/pm23.jpg",
-   "by": "Janitors",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/65265630@N03/12285181064",
-   "ic": [
-    "🎮 → 🧠⬆️",
-    "♟️ → 🤔 · 🔮",
-    "🏙️ → 📦⚙️",
-    "🧩💡 · ♟️"
+   "pics": [
+    {
+     "img": "lab/img/pm23.jpg",
+     "by": "Janitors",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/65265630@N03/12285181064"
+    },
+    {
+     "img": "lab/img/pm23-1.jpg",
+     "by": "Sasha the Okay Photographer",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/118038104@N07/12625143425"
+    },
+    {
+     "img": "lab/img/pm23-2.jpg",
+     "by": "Dimitry B",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/61533954@N00/8176133206"
+    },
+    {
+     "img": "lab/img/pm23-3.jpg",
+     "by": "nSeika",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/33542052@N07/5234549760"
+    }
    ]
   },
   "pm24": {
-   "img": "lab/img/pm24.jpg",
-   "by": "Open Grid Scheduler / Grid Engine",
-   "lic": "cc0",
-   "url": "https://www.flickr.com/photos/29155878@N03/22468805072",
-   "ic": [
-    "📖 → 🔭",
-    "📚 → 👀🌏",
-    "🏰📖 → ⚔️💡",
-    "🧠⬇️ · ❓✨"
+   "pics": [
+    {
+     "img": "lab/img/pm24.jpg",
+     "by": "Open Grid Scheduler / Grid Engine",
+     "lic": "cc0",
+     "url": "https://www.flickr.com/photos/29155878@N03/22468805072"
+    },
+    {
+     "img": "lab/img/pm24-1.jpg",
+     "by": "Eric Fischer",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/24431382@N03/8180712816"
+    },
+    {
+     "img": "lab/img/pm24-2.jpg",
+     "by": "mechanicalcurator",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/106138792@N02/10580842334"
+    },
+    {
+     "img": "lab/img/pm24-3.jpg",
+     "by": "John-Morgan",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/24742305@N00/3537327425"
+    }
    ]
   },
   "pm25": {
-   "img": "lab/img/pm25.jpg",
-   "by": "Turinboy",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/18922948@N08/2946943615",
-   "ic": [
-    "❌ → 🌱",
-    "🔎 💔 · 🗺️🔄",
-    "🧪❌ → 🕳️",
-    "💡 · 💪🔁"
+   "pics": [
+    {
+     "img": "lab/img/pm25.jpg",
+     "by": "Turinboy",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/18922948@N08/2946943615"
+    },
+    {
+     "img": "lab/img/pm25-1.jpg",
+     "by": "Mary_on_Flickr",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/51965108@N05/7570725822"
+    },
+    {
+     "img": "lab/img/pm25-2.jpg",
+     "by": "Horia Varlan",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/10361931@N06/4290846294"
+    },
+    {
+     "img": "lab/img/pm25-3.jpg",
+     "by": "londoncyclist",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/10978010@N07/6169917260"
+    }
    ]
   },
   "pm26": {
-   "img": "lab/img/pm26.jpg",
-   "by": "dsgetch",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/66136677@N00/29237551360",
-   "ic": [
-    "🌍🎎 → 🎁",
-    "🏮 → 🤔💭",
-    "🎓 → 🧱🔨",
-    "🤝 · 🫂"
+   "pics": [
+    {
+     "img": "lab/img/pm26.jpg",
+     "by": "dsgetch",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/66136677@N00/29237551360"
+    },
+    {
+     "img": "lab/img/pm26-1.jpg",
+     "by": "Arian Zwegers",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/67769030@N07/6231185581"
+    },
+    {
+     "img": "lab/img/pm26-2.jpg",
+     "by": "LGEPR",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/32985045@N08/21818571440"
+    },
+    {
+     "img": "lab/img/pm26-3.jpg",
+     "by": "Nithi clicks",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/47850033@N08/16019423039"
+    }
    ]
   },
   "pm27": {
-   "img": "lab/img/pm27.jpg",
-   "by": "dave_mcmt",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/30512529@N00/187427874",
-   "ic": [
-    "📏📏 → 🦶❌",
-    "👀👀 → 🤔⬇️",
-    "🗓️🔒 → 🙋❌",
-    "🔓 → 💪🧒"
+   "pics": [
+    {
+     "img": "lab/img/pm27.jpg",
+     "by": "dave_mcmt",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/30512529@N00/187427874"
+    },
+    {
+     "img": "lab/img/pm27-1.jpg",
+     "by": "futureatlas.com",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/87913776@N00/8362638676"
+    },
+    {
+     "img": "lab/img/pm27-2.jpg",
+     "by": "photosteve101",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/42931449@N07/6812481635"
+    },
+    {
+     "img": "lab/img/pm27-3.jpg",
+     "by": "MDGovpics",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/64018555@N03/8125056629"
+    }
    ]
   },
   "pm28": {
-   "img": "lab/img/pm28.jpg",
-   "by": "FeatheredTar",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/55915190@N00/2298993649",
-   "ic": [
-    "👗👗👗 → 🌍😷",
-    "💲⬇️ → 🛍️🛍️🗑️",
-    "👕🗑️ → ⛰️",
-    "♻️👗 → 🗑️⬇️ · 💎"
+   "pics": [
+    {
+     "img": "lab/img/pm28.jpg",
+     "by": "FeatheredTar",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/55915190@N00/2298993649"
+    },
+    {
+     "img": "lab/img/pm28-1.jpg",
+     "by": "el_ave",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/31235145@N08/15547501514"
+    },
+    {
+     "img": "lab/img/pm28-2.jpg",
+     "by": "Redwin Law",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/91959510@N00/484219968"
+    },
+    {
+     "img": "lab/img/pm28-3.jpg",
+     "by": "InArt Gift and Accessories",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/127782143@N03/15072142374"
+    }
    ]
   },
   "pm29": {
-   "img": "lab/img/pm29.jpg",
-   "by": "leander.canaris",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/28299495@N04/3885154556",
-   "ic": [
-    "🦁🏢 → 💔",
-    "🔒 → 🦁🏃❌",
-    "🐯 📏⬇️",
-    "🏚️ → 🩺😞"
+   "pics": [
+    {
+     "img": "lab/img/pm29.jpg",
+     "by": "leander.canaris",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/28299495@N04/3885154556"
+    },
+    {
+     "img": "lab/img/pm29-1.jpg",
+     "by": "carterg5289",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/130372648@N08/16381987860"
+    },
+    {
+     "img": "lab/img/pm29-2.jpg",
+     "by": "jdnx",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/21442511@N08/4437133032"
+    },
+    {
+     "img": "lab/img/pm29-3.jpg",
+     "by": "aeu04117",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/29909815@N00/1337481846"
+    }
    ]
   },
   "pm30": {
-   "img": "lab/img/pm30.jpg",
-   "by": "Mike Prince",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/70804987@N00/14402751216",
-   "ic": [
-    "🔬 → 🧩🌍",
-    "🔍 → 🧠📋",
-    "💉🏥 → 🦠❌",
-    "💰 → 🏥⬆️ · ⏩"
+   "pics": [
+    {
+     "img": "lab/img/pm30.jpg",
+     "by": "Mike Prince",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/70804987@N00/14402751216"
+    },
+    {
+     "img": "lab/img/pm30-1.jpg",
+     "by": "ArchivesOfOntario",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/121282668@N03/20353650591"
+    },
+    {
+     "img": "lab/img/pm30-2.jpg",
+     "by": "SELF Magazine",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/183469667@N05/48545267591"
+    },
+    {
+     "img": "lab/img/pm30-3.jpg",
+     "by": "Matt From London",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/57868312@N00/3572775139"
+    }
    ]
   },
   "pm31": {
-   "img": "lab/img/pm31.jpg",
-   "by": "USDAgov",
-   "lic": "pdm",
-   "url": "https://www.flickr.com/photos/41284017@N08/51369985256",
-   "ic": [
-    "🍱 → 📈🎓",
-    "🥦🍎 → 🧠",
-    "🍽️ → 😴❌",
-    "🥗 → 💪 · ⚖️"
+   "pics": [
+    {
+     "img": "lab/img/pm31.jpg",
+     "by": "USDAgov",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/41284017@N08/51369985256"
+    },
+    {
+     "img": "lab/img/pm31-1.jpg",
+     "by": "Public Domain Photos",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/28958738@N06/6827885818"
+    },
+    {
+     "img": "lab/img/pm31-2.jpg",
+     "by": "nigelpepper",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/7189655@N05/2275988324"
+    },
+    {
+     "img": "lab/img/pm31-3.jpg",
+     "by": "anotherlunch.com",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/44176993@N03/8613046833"
+    }
    ]
   },
   "pm32": {
-   "img": "lab/img/pm32.jpg",
-   "by": "robert.claypool",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/35106989@N08/6780155266",
-   "ic": [
-    "🏛️📚 → 🙌",
-    "🆓 → 🚧💸❌",
-    "🧒📚 → 💸❌",
-    "🚪🚪 · 📚♾️"
+   "pics": [
+    {
+     "img": "lab/img/pm32.jpg",
+     "by": "robert.claypool",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/35106989@N08/6780155266"
+    },
+    {
+     "img": "lab/img/pm32-1.jpg",
+     "by": "Barta IV",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/98640399@N08/10030588973"
+    },
+    {
+     "img": "lab/img/pm32-2.jpg",
+     "by": "Gary Lee Todd, Ph.D.",
+     "lic": "cc0",
+     "url": "https://www.flickr.com/photos/101561334@N08/34896373681"
+    },
+    {
+     "img": "lab/img/pm32-3.jpg",
+     "by": "Jasondenys",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/34154566@N02/4877551891"
+    }
    ]
   },
   "pm33": {
-   "img": "lab/img/pm33.jpg",
-   "by": "m01229",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/39908901@N06/6923408938",
-   "ic": [
-    "📰❌ → 🤝⬇️",
-    "🌀💬 → 🧠❌",
-    "💊❌ → ⚠️",
-    "📺🎓 → 🛡️🧠"
+   "pics": [
+    {
+     "img": "lab/img/pm33.jpg",
+     "by": "m01229",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/39908901@N06/6923408938"
+    },
+    {
+     "img": "lab/img/pm33-1.jpg",
+     "by": "Johan Larsson",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/38305415@N00/4368595436"
+    },
+    {
+     "img": "lab/img/pm33-2.jpg",
+     "by": "erix!",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/68387408@N00/142789779"
+    },
+    {
+     "img": "lab/img/pm33-3.jpg",
+     "by": "dam",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/36749491@N00/4251202085"
+    }
    ]
   },
   "pm34": {
-   "img": "lab/img/pm34.jpg",
-   "by": "ccPixs.com",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/86530412@N02/8213432552",
-   "ic": [
-    "⚖️💥 ≠ 🚫",
-    "😠⬆️ · 🌱❓",
-    "🚪🧍 → 😔",
-    "🤲 → 🌱 · 🔁❌"
+   "pics": [
+    {
+     "img": "lab/img/pm34.jpg",
+     "by": "ccPixs.com",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/86530412@N02/8213432552"
+    },
+    {
+     "img": "lab/img/pm34-1.jpg",
+     "by": "OakleyOriginals",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/47264866@N00/3393259139"
+    },
+    {
+     "img": "lab/img/pm34-2.jpg",
+     "by": "dr_tr",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/30766403@N02/5418520924"
+    },
+    {
+     "img": "lab/img/pm34-3.jpg",
+     "by": "USAG-Humphreys",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/31687107@N07/4807868978"
+    }
    ]
   },
   "pm35": {
-   "img": "lab/img/pm35.jpg",
-   "by": "Joelk75",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/75001512@N00/4022843344",
-   "ic": [
-    "🌍🤝 = ❗",
-    "📦📦 → 💪💪",
-    "🌊🚑 → 🌐",
-    "⏩🏗️ · 🫂🌍"
+   "pics": [
+    {
+     "img": "lab/img/pm35.jpg",
+     "by": "Joelk75",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/75001512@N00/4022843344"
+    },
+    {
+     "img": "lab/img/pm35-1.jpg",
+     "by": "USFWS/Southeast",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/41464593@N02/37028700674"
+    },
+    {
+     "img": "lab/img/pm35-2.jpg",
+     "by": "DVIDSHUB",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/28650594@N03/5531587173"
+    },
+    {
+     "img": "lab/img/pm35-3.jpg",
+     "by": "StewieD",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/17553537@N00/177804778"
+    }
    ]
   },
   "pm36": {
-   "img": "lab/img/pm36.jpg",
-   "by": "qisur",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/37657853@N07/4351196974",
-   "ic": [
-    "💡 → 🚀",
-    "❓📏 → 🛠️💡",
-    "🗑️ → 🎁",
-    "🚪✨ · 📈"
+   "pics": [
+    {
+     "img": "lab/img/pm36.jpg",
+     "by": "qisur",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/37657853@N07/4351196974"
+    },
+    {
+     "img": "lab/img/pm36-1.jpg",
+     "by": "manitou2121",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/40702206@N00/153196451"
+    },
+    {
+     "img": "lab/img/pm36-2.jpg",
+     "by": "moonlightbulb",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/24532534@N02/5382893160"
+    },
+    {
+     "img": "lab/img/pm36-3.jpg",
+     "by": "jarito",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/40435446@N00/3157040807"
+    }
    ]
   },
   "pm37": {
-   "img": "lab/img/pm37.jpg",
-   "by": "XMinusOne",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/48225359@N03/5165413719",
-   "ic": [
-    "🤖⚡ → 🌍🔄",
-    "👷❓",
-    "📜 → 🛡️🧑"
+   "pics": [
+    {
+     "img": "lab/img/pm37.jpg",
+     "by": "XMinusOne",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/48225359@N03/5165413719"
+    },
+    {
+     "img": "lab/img/pm37-1.jpg",
+     "by": "@yakobusan Jakob Montrasio",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/37803129@N00/6759451347"
+    },
+    {
+     "img": "lab/img/pm37-2.jpg",
+     "by": "James Webb Space Telescope",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/50785054@N03/11073010005"
+    }
    ]
   },
   "pm38": {
-   "img": "lab/img/pm38.jpg",
-   "by": "earthisthering",
-   "lic": "cc0",
-   "url": "https://www.flickr.com/photos/55958070@N08/5362387448",
-   "ic": [
-    "🎓 → 🏛️",
-    "📋📏 → 🔒🌱",
-    "🎨 > 📋 · 🧠⬆️"
+   "pics": [
+    {
+     "img": "lab/img/pm38.jpg",
+     "by": "earthisthering",
+     "lic": "cc0",
+     "url": "https://www.flickr.com/photos/55958070@N08/5362387448"
+    },
+    {
+     "img": "lab/img/pm38-1.jpg",
+     "by": "joebeone",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/71753172@N00/1187717061"
+    },
+    {
+     "img": "lab/img/pm38-2.jpg",
+     "by": "garryknight",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/8176740@N05/5835733045"
+    }
    ]
   },
   "pm39": {
-   "img": "lab/img/pm39.jpg",
-   "by": "Johan Larsson",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/38305415@N00/4859806074",
-   "ic": [
-    "📱 = 🧩🗓️",
-    "⚠️📱📱",
-    "📜 → 🩹 · 💗"
+   "pics": [
+    {
+     "img": "lab/img/pm39.jpg",
+     "by": "Johan Larsson",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/38305415@N00/4859806074"
+    },
+    {
+     "img": "lab/img/pm39-1.jpg",
+     "by": "SOZIALHELDEN",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/44580714@N03/9397521833"
+    },
+    {
+     "img": "lab/img/pm39-2.jpg",
+     "by": "indii.org / Lawrence Murray",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/22699083@N04/2598287628"
+    }
    ]
   },
   "pm40": {
-   "img": "lab/img/pm40.jpg",
-   "by": "docoverachiever",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/90692748@N04/49342247157",
-   "ic": [
-    "🌡️🌍 = 🆕❗",
-    "🌪️ → 🌳🧑",
-    "⏰🚨 → ⛔🔙"
+   "pics": [
+    {
+     "img": "lab/img/pm40.jpg",
+     "by": "docoverachiever",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/90692748@N04/49342247157"
+    },
+    {
+     "img": "lab/img/pm40-1.jpg",
+     "by": "USFWS/Southeast",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/41464593@N02/4971832860"
+    },
+    {
+     "img": "lab/img/pm40-2.jpg",
+     "by": "Seattle Municipal Archives",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/24256351@N04/4363265410"
+    }
    ]
   },
   "pm41": {
-   "img": "lab/img/pm41.jpg",
-   "by": "Auckland Museum Collections",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/182826961@N04/51360307143",
-   "ic": [
-    "⚖️ = 🏛️",
-    "📊↕️ → 🚪🔒",
-    "🏛️📜 → 🗝️⚖️"
+   "pics": [
+    {
+     "img": "lab/img/pm41.jpg",
+     "by": "Auckland Museum Collections",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/182826961@N04/51360307143"
+    },
+    {
+     "img": "lab/img/pm41-1.jpg",
+     "by": "Boston Public Library",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/24029425@N06/8558297092"
+    },
+    {
+     "img": "lab/img/pm41-2.jpg",
+     "by": "Onasill - Bill Badzo - OFF- VACATION",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/7156765@N05/51626549530"
+    }
    ]
   },
   "pm42": {
-   "img": "lab/img/pm42.jpg",
-   "by": "ahisgett",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/37804979@N00/5676385269",
-   "ic": [
-    "🐰 ⬅️ 🏭",
-    "🔬💰 · 💗 ❗",
-    "🌿🐰 > 🧪"
+   "pics": [
+    {
+     "img": "lab/img/pm42.jpg",
+     "by": "ahisgett",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/37804979@N00/5676385269"
+    },
+    {
+     "img": "lab/img/pm42-1.jpg",
+     "by": "Hanbyul❤",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/63100391@N07/7245823010"
+    },
+    {
+     "img": "lab/img/pm42-2.jpg",
+     "by": "C.Frayle",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/51195133@N03/37034669642"
+    }
    ]
   },
   "pm43": {
-   "img": "lab/img/pm43.jpg",
-   "by": "chas679",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/128863823@N04/23437392492",
-   "ic": [
-    "📱💻 → 🏙️🔄",
-    "⏩ ≠ ✅",
-    "🧭 → ⬆️👍 · ⬇️⚠️"
+   "pics": [
+    {
+     "img": "lab/img/pm43.jpg",
+     "by": "chas679",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/128863823@N04/23437392492"
+    },
+    {
+     "img": "lab/img/pm43-1.jpg",
+     "by": "Ember Studio",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/48013511@N07/7612644996"
+    },
+    {
+     "img": "lab/img/pm43-2.jpg",
+     "by": "ccPixs.com",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/86530412@N02/7932506788"
+    }
    ]
   },
   "pm44": {
-   "img": "lab/img/pm44.jpg",
-   "by": "Celso Flores",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/17509603@N00/4067310548",
-   "ic": [
-    "🗽 = 🏛️🧩",
-    "🗽🗽 → 👥🚫",
-    "⚖️ 🧍 + 👥"
+   "pics": [
+    {
+     "img": "lab/img/pm44.jpg",
+     "by": "Celso Flores",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/17509603@N00/4067310548"
+    },
+    {
+     "img": "lab/img/pm44-1.jpg",
+     "by": "johnclarkemills",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/24385323@N08/5678046845"
+    },
+    {
+     "img": "lab/img/pm44-2.jpg",
+     "by": "AMagill",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/85473033@N00/197789505"
+    }
    ]
   },
   "pm45": {
-   "img": "lab/img/pm45.jpg",
-   "by": "seanmichaelragan",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/41031639@N08/5224386526",
-   "ic": [
-    "🏥 ↔️ 💰🌆",
-    "🦠 → 💸⬆️",
-    "🚪 · 💉 · 🛡️👵"
+   "pics": [
+    {
+     "img": "lab/img/pm45.jpg",
+     "by": "seanmichaelragan",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/41031639@N08/5224386526"
+    },
+    {
+     "img": "lab/img/pm45-1.jpg",
+     "by": "johnvoo_photographer",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/138248475@N03/23431045590"
+    },
+    {
+     "img": "lab/img/pm45-2.jpg",
+     "by": "lydia_shiningbrightly",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/31917220@N07/5893752031"
+    }
    ]
   },
   "pm46": {
-   "img": "lab/img/pm46.jpg",
-   "by": "Muffet",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/53133240@N00/2313727442",
-   "ic": [
-    "🏁 → 🏆",
-    "🥊🥊 → 🤝❌ · 😟",
-    "🌱 > 📉⚖️"
+   "pics": [
+    {
+     "img": "lab/img/pm46.jpg",
+     "by": "Muffet",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/53133240@N00/2313727442"
+    },
+    {
+     "img": "lab/img/pm46-1.jpg",
+     "by": "markhillary",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/56087830@N00/917242384"
+    },
+    {
+     "img": "lab/img/pm46-2.jpg",
+     "by": "girlingearstudio",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/45605988@N03/5714142360"
+    }
    ]
   },
   "pm47": {
-   "img": "lab/img/pm47.jpg",
-   "by": "Horia Varlan",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/10361931@N06/4270078348",
-   "ic": [
-    "🌐 → 🔗🔗",
-    "🎁 · ↕️💸",
-    "🤝🌍 → ⚖️🌱"
+   "pics": [
+    {
+     "img": "lab/img/pm47.jpg",
+     "by": "Horia Varlan",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/10361931@N06/4270078348"
+    },
+    {
+     "img": "lab/img/pm47-1.jpg",
+     "by": "NOAA's National Ocean Service",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/40322276@N04/5369581593"
+    },
+    {
+     "img": "lab/img/pm47-2.jpg",
+     "by": "Kheel Center, Cornell University Library",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/38445726@N04/5279327863"
+    }
    ]
   },
   "pm48": {
-   "img": "lab/img/pm48.jpg",
-   "by": "vicki moore",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/23564334@N06/3004369848",
-   "ic": [
-    "🌍🧩❓",
-    "🧍 → 🏘️🌊",
-    "🫶 → 💪👥 · 🌱"
+   "pics": [
+    {
+     "img": "lab/img/pm48.jpg",
+     "by": "vicki moore",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/23564334@N06/3004369848"
+    },
+    {
+     "img": "lab/img/pm48-1.jpg",
+     "by": "andrewmalone",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/41894170049@N01/2177355189"
+    },
+    {
+     "img": "lab/img/pm48-2.jpg",
+     "by": "theslowlane",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/90536753@N00/4747373453"
+    }
    ]
   },
   "pm49": {
-   "img": "lab/img/pm49.jpg",
-   "by": "beltz6",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/23089307@N02/43099391321",
-   "ic": [
-    "🏁 🎓 → 📈 · 🌱",
-    "⏳🎁 > ⚠️",
-    "🔄🎓 = 👍 + ❗"
+   "pics": [
+    {
+     "img": "lab/img/pm49.jpg",
+     "by": "beltz6",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/23089307@N02/43099391321"
+    },
+    {
+     "img": "lab/img/pm49-1.jpg",
+     "by": "peteselfchoose",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/64677825@N04/5982661086"
+    },
+    {
+     "img": "lab/img/pm49-2.jpg",
+     "by": "cdsessums",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/53313745@N00/4541322899"
+    }
    ]
   },
   "pm50": {
-   "img": "lab/img/pm50.jpg",
-   "by": "colgregg",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/27538469@N06/24149956184",
-   "ic": [
-    "🏁 🌳 = ❗❗",
-    "📜 → 🩹 · 💧",
-    "⏰ → 🛡️👶"
+   "pics": [
+    {
+     "img": "lab/img/pm50.jpg",
+     "by": "colgregg",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/27538469@N06/24149956184"
+    },
+    {
+     "img": "lab/img/pm50-1.jpg",
+     "by": "Andres Papp",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/130287893@N05/40768912033"
+    },
+    {
+     "img": "lab/img/pm50-2.jpg",
+     "by": "Dano",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/36101697408@N01/441228222"
+    }
    ]
   },
   "pm51": {
-   "img": "lab/img/pm51.jpg",
-   "by": "uwnews",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/63901270@N06/5951248875",
-   "ic": [
-    "📝 🤖 → 🎁 · ⚠️",
-    "📜 → 🚫😈 · 💡✅",
-    "⚖️ = ✅ · ♻️"
+   "pics": [
+    {
+     "img": "lab/img/pm51.jpg",
+     "by": "uwnews",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/63901270@N06/5951248875"
+    },
+    {
+     "img": "lab/img/pm51-1.jpg",
+     "by": "Johan.V.",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/26519208@N04/2498157861"
+    },
+    {
+     "img": "lab/img/pm51-2.jpg",
+     "by": "Clover Autrey",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/84388958@N03/7729300102"
+    }
    ]
   },
   "pm52": {
-   "img": "lab/img/pm52.jpg",
-   "by": "Summer Skyes 11",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/76413301@N05/6981290631",
-   "ic": [
-    "🏁 📱🔓 → 🧒💔",
-    "📏 → 😌 · 👍",
-    "🛡️ + 🚪 = ⚖️"
+   "pics": [
+    {
+     "img": "lab/img/pm52.jpg",
+     "by": "Summer Skyes 11",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/76413301@N05/6981290631"
+    },
+    {
+     "img": "lab/img/pm52-1.jpg",
+     "by": "garryknight",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/8176740@N05/8331105136"
+    },
+    {
+     "img": "lab/img/pm52-2.jpg",
+     "by": "BiblioArchives / LibraryArchives",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/28853433@N02/19508245241"
+    }
    ]
   },
   "pm53": {
-   "img": "lab/img/pm53.jpg",
-   "by": "agilemktg1",
-   "lic": "pdm",
-   "url": "https://www.flickr.com/photos/68716695@N06/29095573343",
-   "ic": [
-    "🧩 → ⚖️❗",
-    "🤲 → 💪 · 🫂",
-    "🚧❌ = ✅❗"
+   "pics": [
+    {
+     "img": "lab/img/pm53.jpg",
+     "by": "agilemktg1",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/68716695@N06/29095573343"
+    },
+    {
+     "img": "lab/img/pm53-1.jpg",
+     "by": "DFID - UK Department for International Development",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/14214150@N02/11064328233"
+    },
+    {
+     "img": "lab/img/pm53-2.jpg",
+     "by": "MIKI Yoshihito. (#mikiyoshihito)",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/7940758@N07/7759305726"
+    }
    ]
   },
   "pm54": {
-   "img": "lab/img/pm54.jpg",
-   "by": "markhillary",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/56087830@N00/5866495520",
-   "ic": [
-    "🏁 🔬 ≠ 😢",
-    "💡 → 🔬 + 💗",
-    "🐶💗 = 🧠 · ⚖️"
+   "pics": [
+    {
+     "img": "lab/img/pm54.jpg",
+     "by": "markhillary",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/56087830@N00/5866495520"
+    },
+    {
+     "img": "lab/img/pm54-1.jpg",
+     "by": "markhillary",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/56087830@N00/420946483"
+    },
+    {
+     "img": "lab/img/pm54-2.jpg",
+     "by": "andymiccone",
+     "lic": "cc0",
+     "url": "https://www.flickr.com/photos/129822560@N05/26722155994"
+    }
    ]
   },
   "pm55": {
-   "img": "lab/img/pm55.jpg",
-   "by": "floeschie",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/21551833@N00/4345518893",
-   "ic": [
-    "🗣️ → 🏛️✅",
-    "📏🆗 · 📏📏 → 🧍❌",
-    "🛡️🗣️ · 🩹"
+   "pics": [
+    {
+     "img": "lab/img/pm55.jpg",
+     "by": "floeschie",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/21551833@N00/4345518893"
+    },
+    {
+     "img": "lab/img/pm55-1.jpg",
+     "by": "Dimitry B",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/61533954@N00/5936664238"
+    },
+    {
+     "img": "lab/img/pm55-2.jpg",
+     "by": "Visible Hand",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/18844496@N00/302930614"
+    }
    ]
   },
   "pm56": {
-   "img": "lab/img/pm56.jpg",
-   "by": "jdlasica",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/36521958135@N01/5061267274",
-   "ic": [
-    "⚖️ 🩺 → 🎁🎁",
-    "💸⬇️ · 🏥⬆️",
-    "💰 → 💉 · 🚪"
+   "pics": [
+    {
+     "img": "lab/img/pm56.jpg",
+     "by": "jdlasica",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/36521958135@N01/5061267274"
+    },
+    {
+     "img": "lab/img/pm56-1.jpg",
+     "by": "Images_of_Money",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/59937401@N07/5929478505"
+    },
+    {
+     "img": "lab/img/pm56-2.jpg",
+     "by": "greggoconnell",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/72511655@N00/197054773"
+    }
    ]
   },
   "pm57": {
-   "img": "lab/img/pm57.jpg",
-   "by": "daveynin",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/44124370018@N01/3894696468",
-   "ic": [
-    "🏆 → 🏅 · 💪",
-    "😰⬆️ → 😞",
-    "⚖️ 🌱 > 🏆"
+   "pics": [
+    {
+     "img": "lab/img/pm57.jpg",
+     "by": "daveynin",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/44124370018@N01/3894696468"
+    },
+    {
+     "img": "lab/img/pm57-1.jpg",
+     "by": "tableatny",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/53370644@N06/4976494944"
+    },
+    {
+     "img": "lab/img/pm57-2.jpg",
+     "by": "Orange42",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/70243696@N00/342753239"
+    }
    ]
   },
   "pm58": {
-   "img": "lab/img/pm58.jpg",
-   "by": "Ryan Wick",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/22410151@N05/3461850112",
-   "ic": [
-    "🔭 → 💡🌍",
-    "🎁 → 💰✅",
-    "🔬 → ⏩ · 📚 · 🫶"
+   "pics": [
+    {
+     "img": "lab/img/pm58.jpg",
+     "by": "Ryan Wick",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/22410151@N05/3461850112"
+    },
+    {
+     "img": "lab/img/pm58-1.jpg",
+     "by": "U.S. Army Combat Capabilities Development Command",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/34402227@N03/6990230472"
+    },
+    {
+     "img": "lab/img/pm58-2.jpg",
+     "by": "NASA Hubble",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/144614754@N02/52477490605"
+    }
    ]
   },
   "pm59": {
-   "img": "lab/img/pm59.jpg",
-   "by": "zeevveez",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/29001414@N00/6026052034",
-   "ic": [
-    "🌍🤝 → 💪 · 💡",
-    "🧍🏝️ → ⚠️⬆️",
-    "🔗🔗 → 🕊️ · ⏳"
+   "pics": [
+    {
+     "img": "lab/img/pm59.jpg",
+     "by": "zeevveez",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/29001414@N00/6026052034"
+    },
+    {
+     "img": "lab/img/pm59-1.jpg",
+     "by": "raffaelesergi1977",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/73114772@N00/5952133944"
+    },
+    {
+     "img": "lab/img/pm59-2.jpg",
+     "by": "Hugo-90",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/32109282@N00/6980712643"
+    }
    ]
   },
   "pm60": {
-   "img": "lab/img/pm60.jpg",
-   "by": "bvi4092",
-   "lic": "by",
-   "url": "https://www.flickr.com/photos/13445173@N06/12693468835",
-   "ic": [
-    "🏁 → 🎁 ≠ ⏱️",
-    "🔭⏳ · 👥❗",
-    "⚖️🧍👥 → ✅✅✅"
+   "pics": [
+    {
+     "img": "lab/img/pm60.jpg",
+     "by": "bvi4092",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/13445173@N06/12693468835"
+    },
+    {
+     "img": "lab/img/pm60-1.jpg",
+     "by": "Corey Leopold",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/97708873@N00/3677296594"
+    },
+    {
+     "img": "lab/img/pm60-2.jpg",
+     "by": "MDGovpics",
+     "lic": "by",
+     "url": "https://www.flickr.com/photos/64018555@N03/6756937257"
+    }
    ]
   }
  }

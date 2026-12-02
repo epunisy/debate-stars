@@ -292,11 +292,11 @@ function blankCheck(it) {
 function slideHTML(it) {
   const n = it.sents.length, i = ps.sl || 0;
   if (i >= n) return `<div class="lb-slide lb-end"><div class="lb-sl-top"><span class="lb-sl-k">#${pad(it.n)} ${esc(it.topic)}</span><button type="button" class="lb-ic" data-act="slclose" aria-label="닫기">✕</button></div><b class="lb-sl-done">완료</b><div class="lb-sl-flow">${it.sents.map(s => `<span>${esc(s.role)}</span>`).join("<i>→</i>")}</div><div class="lb-sl-nav"><button type="button" class="lb-btn" data-act="sl" data-d="restart">처음부터</button><button type="button" class="lb-btn primary" data-act="slclose">닫기</button></div></div>`;
-  const s = it.sents[i], shown = ps.rev, vocab = s.toks.filter(t => t.id), sl = SL[it.id];
+  const s = it.sents[i], shown = ps.rev, vocab = s.toks.filter(t => t.id), sl = SL[it.id] && SL[it.id].pics && SL[it.id].pics[i];
   return `<div class="lb-slide">
     <div class="lb-sl-top"><span class="lb-sl-k">#${pad(it.n)} ${esc(it.topic)} · ${i + 1} / ${n}</span><button type="button" class="lb-ic" data-act="slclose" aria-label="닫기">✕</button></div>
     <div class="lb-sl-dots">${it.sents.map((x, j) => `<i class="${j < i ? "done" : j === i ? "cur" : ""}"></i>`).join("")}</div>
-    ${sl ? `<figure class="lb-sl-pic"><img src="${esc(sl.img)}" alt="" loading="eager"><figcaption><a href="${esc(sl.url)}" target="_blank" rel="noopener">${sl.by ? "Photo: " + esc(sl.by) : "Photo"}${sl.lic === "by" ? " · CC BY" : ""}</a></figcaption></figure>${sl.ic && sl.ic[i] ? `<div class="lb-sl-ic" aria-hidden="true">${esc(sl.ic[i])}</div>` : ""}` : ""}
+    ${sl ? `<figure class="lb-sl-pic"><img src="${esc(sl.img)}" alt="" loading="eager"><figcaption><a href="${esc(sl.url)}" target="_blank" rel="noopener">${sl.by ? "Photo: " + esc(sl.by) : "Photo"}${sl.lic === "by" ? " · CC BY" : ""}</a></figcaption></figure>` : ""}
     <div class="lb-sl-role">${esc(s.role)}<small>${esc((P.roleKo || {})[s.role] || "")}</small></div>
     ${ps.slko ? `<p class="lb-sl-ko">${esc(s.ko)}</p>` : ""}
     <div class="lb-sl-words">${vocab.map(t => `<span lang="en">${esc(t.w)}</span>`).join("")}</div>
@@ -320,7 +320,8 @@ function openSlides() {
   el.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) act("sl", { d: dx < 0 ? "1" : "-1" }); });
   document.body.appendChild(el); document.body.style.overflow = "hidden"; drawSlide();
 }
-function drawSlide() { const el = document.getElementById("lbDeck"); if (el) el.innerHTML = slideHTML(BY[route.id]); }
+function drawSlide() { const el = document.getElementById("lbDeck"); if (!el) return; el.innerHTML = slideHTML(BY[route.id]);
+  const nx = SL[route.id] && SL[route.id].pics && SL[route.id].pics[(ps.sl || 0) + 1]; if (nx) new Image().src = nx.img; } /* 다음 사진 미리 받기 */
 function closeSlides() { const el = document.getElementById("lbDeck"); if (el) { removeEventListener("keydown", el._k); el.remove(); document.body.style.overflow = ""; } }
 
 /* ---------- 어휘 ---------- */
@@ -429,7 +430,7 @@ function act(a, ds, el) {
     case "bretry": ps.bres = null; ps.bval = {}; return rerenderMode();
     case "slides": stopAll(); ps.playing = false; return openSlides();
     case "slclose": stopAll(); return closeSlides();
-    case "slrev": ps.rev = true; drawSlide(); return speak(BY[route.id].sents[ps.sl].plain);
+    case "slrev": ps.rev = true; return drawSlide();
     case "slko": ps.slko = !ps.slko; return drawSlide();
     case "slsay": stopAll(); return speak(BY[route.id].sents[ps.sl].plain);
     case "sl": { const n = BY[route.id].sents.length; stopAll();
