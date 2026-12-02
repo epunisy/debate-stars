@@ -524,7 +524,7 @@ async function renderNews(){
   box.innerHTML='<p class="upd">불러오는 중…</p>';
   const data=await getNews();
   if(!data){ box.querySelector('.upd').textContent="소식을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."; delete box.dataset.done; return; }
-  box.querySelector('.upd').textContent=`기사로 확인한 소식만 모았어요 · 마지막 정리 ${data.updated}`;
+  box.querySelector('.upd').textContent=`업데이트 ${data.updated.replace(/-/g,".")}`;
   [...data.items].sort((a,b)=>b.d.localeCompare(a.d)).forEach(n=>{
     const a=document.createElement('a'); a.className="nc"; a.href=n.u; a.target="_blank"; a.rel="noopener";
     a.innerHTML='<span class="meta"><span class="tg"></span><span class="dt"></span><span class="src"></span></span><b></b><p></p>';
