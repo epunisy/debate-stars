@@ -1,0 +1,294 @@
+{
+ "version": 1,
+ "note": "Paragraph Mastery 콘텐츠. [단어] = 핵심 고급 어휘(어휘 id = 소문자 단어), [표면형|어휘id] = 변화형. type: intro(Background·Issue·Position) / body(Point·Explanation·Example·Link) / conclusion(Summary·Significance·Final Position).",
+ "roles": {
+  "intro": ["Background", "Issue", "Position"],
+  "body": ["Point", "Explanation", "Example", "Link"],
+  "conclusion": ["Summary", "Significance", "Final Position"]
+ },
+ "roleKo": {
+  "Background": "배경 제시", "Issue": "쟁점 제기", "Position": "입장 표명",
+  "Point": "중심 주장", "Explanation": "이유·인과 설명", "Example": "구체적 사례", "Link": "미니 결론·주장 강화",
+  "Summary": "논거 요약", "Significance": "의의 강조", "Final Position": "최종 입장"
+ },
+ "items": [
+  {"id":"pm01","n":1,"type":"body","topic":"Technology in Education","topicKo":"교육 기술","s":[
+   ["Technology can [enhance] educational outcomes.","기술은 교육 성과를 향상시킬 수 있다."],
+   ["Digital resources [accommodate] diverse learning needs and [facilitate] independent learning.","디지털 자료는 다양한 학습 요구를 수용하고 자기주도적 학습을 촉진한다."],
+   ["For instance, online platforms provide [tailored] instruction to struggling students.","예를 들어 온라인 플랫폼은 학습에 어려움을 겪는 학생에게 맞춤형 교육을 제공한다."],
+   ["Consequently, technology can [foster] a more [inclusive] learning environment.","결과적으로 기술은 더욱 포용적인 학습 환경을 조성할 수 있다."]]},
+  {"id":"pm02","n":2,"type":"body","topic":"Homework","topicKo":"숙제","s":[
+   ["Excessive homework can [undermine] students' well-being.","과도한 숙제는 학생들의 건강과 행복을 저해할 수 있다."],
+   ["Prolonged academic pressure [deprives|deprive] them of [adequate] rest.","장기간의 학업 압박은 충분한 휴식을 빼앗는다."],
+   ["For instance, demanding assignments may [compel] children to [sacrifice] sleep.","예를 들어 부담스러운 과제는 아이들이 수면을 희생하도록 만들 수 있다."],
+   ["Therefore, reducing homework can [alleviate] stress.","따라서 숙제를 줄이면 스트레스를 완화할 수 있다."]]},
+  {"id":"pm03","n":3,"type":"body","topic":"Social Media","topicKo":"소셜미디어","s":[
+   ["Social media can have [detrimental] effects on adolescents.","소셜미디어는 청소년에게 해로운 영향을 미칠 수 있다."],
+   ["Constant exposure to unrealistic standards may [distort] their perceptions.","비현실적인 기준에 지속적으로 노출되면 인식이 왜곡될 수 있다."],
+   ["For example, [idealized] images can [trigger] feelings of inadequacy.","예를 들어 이상화된 이미지는 열등감을 유발할 수 있다."],
+   ["Consequently, excessive use may [erode] self-esteem and [compromise] emotional well-being.","결과적으로 과도한 사용은 자존감을 무너뜨리고 정서적 건강을 저해할 수 있다."]]},
+  {"id":"pm04","n":4,"type":"body","topic":"School Uniforms","topicKo":"교복","s":[
+   ["School uniforms can [promote] equality.","교복은 평등을 촉진할 수 있다."],
+   ["They [minimize] visible socioeconomic differences and [discourage] unnecessary competition.","눈에 보이는 사회경제적 차이를 최소화하고 불필요한 경쟁을 억제한다."],
+   ["For instance, students may feel less pressure to purchase [prestigious] brands.","예를 들어 학생들은 유명 브랜드를 구매해야 한다는 압박을 덜 느낄 수 있다."],
+   ["Thus, uniforms can [cultivate] mutual respect and a sense of [belonging].","따라서 교복은 상호 존중과 소속감을 형성할 수 있다."]]},
+  {"id":"pm05","n":5,"type":"body","topic":"Artificial Intelligence","topicKo":"인공지능","s":[
+   ["Artificial intelligence can [optimize] productivity.","인공지능은 생산성을 최적화할 수 있다."],
+   ["By automating [repetitive] tasks, it enables individuals to [allocate] their time efficiently.","반복적인 작업을 자동화함으로써 시간을 효율적으로 배분할 수 있게 한다."],
+   ["For example, automated systems can [streamline] administrative procedures.","예를 들어 자동화 시스템은 행정 절차를 간소화할 수 있다."],
+   ["Accordingly, AI can [enhance] efficiency and [stimulate] innovation.","따라서 인공지능은 효율성을 높이고 혁신을 촉진할 수 있다."]]},
+  {"id":"pm06","n":6,"type":"body","topic":"Environmental Protection","topicKo":"환경보호","s":[
+   ["Environmental regulations are [indispensable] for sustainable development.","환경 규제는 지속 가능한 발전에 필수적이다."],
+   ["They [restrain] harmful practices and [preserve] natural resources.","유해한 활동을 억제하고 천연자원을 보존한다."],
+   ["For instance, emission limits can [curb] excessive pollution.","예를 들어 배출량 제한은 과도한 오염을 억제할 수 있다."],
+   ["Hence, such regulations can [mitigate] environmental damage and [safeguard] public health.","따라서 이러한 규제는 환경 피해를 완화하고 공중 보건을 보호할 수 있다."]]},
+  {"id":"pm07","n":7,"type":"body","topic":"Competition","topicKo":"경쟁","s":[
+   ["Healthy competition can [stimulate] personal growth.","건전한 경쟁은 개인의 성장을 촉진할 수 있다."],
+   ["It [motivates|motivate] individuals to [surpass] their previous achievements.","자신의 이전 성과를 뛰어넘도록 동기를 부여한다."],
+   ["For instance, academic competitions encourage students to [refine] their abilities.","예를 들어 학업 경진대회는 학생들이 능력을 정교하게 다듬도록 장려한다."],
+   ["Therefore, constructive competition can [cultivate] perseverance and [reinforce] self-discipline.","따라서 건설적인 경쟁은 인내심을 기르고 자기 절제력을 강화할 수 있다."]]},
+  {"id":"pm08","n":8,"type":"body","topic":"Cooperation","topicKo":"협력","s":[
+   ["Cooperation can [maximize] collective achievement.","협력은 집단의 성과를 극대화할 수 있다."],
+   ["Individuals can [complement] one another's strengths and [compensate] for weaknesses.","개인들은 서로의 강점을 보완하고 약점을 메울 수 있다."],
+   ["For example, group projects allow students to [integrate] diverse perspectives.","예를 들어 모둠 활동은 학생들이 다양한 관점을 통합하게 한다."],
+   ["Consequently, collaboration can [generate] more [comprehensive] solutions.","결과적으로 협력은 더욱 종합적인 해결책을 만들어낼 수 있다."]]},
+  {"id":"pm09","n":9,"type":"body","topic":"Animal Testing","topicKo":"동물실험","s":[
+   ["Animal testing raises [substantial] ethical concerns.","동물실험은 상당한 윤리적 우려를 일으킨다."],
+   ["Scientific progress should not [justify] unnecessary suffering.","과학 발전이 불필요한 고통을 정당화해서는 안 된다."],
+   ["For instance, researchers can sometimes [substitute] computer simulations for animal experiments.","예를 들어 연구자들은 일부 동물실험을 컴퓨터 시뮬레이션으로 대체할 수 있다."],
+   ["Thus, developing [viable] alternatives can [reconcile] scientific advancement with ethical [obligations|obligation].","따라서 실현 가능한 대안을 개발하면 과학 발전과 윤리적 의무를 조화시킬 수 있다."]]},
+  {"id":"pm10","n":10,"type":"body","topic":"Freedom of Speech","topicKo":"표현의 자유","s":[
+   ["Freedom of speech is [fundamental] to democracy.","표현의 자유는 민주주의의 근본이다."],
+   ["It enables citizens to [challenge] authority and [scrutinize] public policies.","시민들이 권위에 이의를 제기하고 공공정책을 면밀히 검토할 수 있게 한다."],
+   ["For instance, journalists can [expose] governmental misconduct.","예를 들어 언론인은 정부의 부정행위를 폭로할 수 있다."],
+   ["Therefore, protecting free expression can [reinforce] transparency and [accountability].","따라서 표현의 자유를 보호하면 투명성과 책임성을 강화할 수 있다."]]},
+  {"id":"pm11","n":11,"type":"body","topic":"Economic Inequality","topicKo":"경제적 불평등","s":[
+   ["Economic inequality can [perpetuate] social disadvantages.","경제적 불평등은 사회적 불이익을 지속시킬 수 있다."],
+   ["Limited resources [restrict] access to essential opportunities.","제한된 자원은 필수적인 기회에 대한 접근을 제한한다."],
+   ["For example, disadvantaged children may lack [adequate] educational support.","예를 들어 취약계층 아이들은 충분한 교육 지원을 받지 못할 수 있다."],
+   ["Therefore, [equitable] resource distribution can [alleviate] poverty and [promote] social mobility.","따라서 공평한 자원 분배는 빈곤을 완화하고 계층 이동을 촉진할 수 있다."]]},
+  {"id":"pm12","n":12,"type":"body","topic":"School Exams","topicKo":"학교 시험","s":[
+   ["Examinations can [distort] educational priorities.","시험은 교육의 우선순위를 왜곡할 수 있다."],
+   ["Excessive emphasis on scores may [discourage] intellectual curiosity.","점수를 지나치게 강조하면 지적 호기심을 꺾을 수 있다."],
+   ["For instance, students may [prioritize] memorization over genuine [comprehension].","예를 들어 학생들은 진정한 이해보다 암기를 우선시할 수 있다."],
+   ["Consequently, alternative assessments can [facilitate] deeper learning and [cultivate] creativity.","따라서 대안적 평가는 깊이 있는 학습을 촉진하고 창의성을 기를 수 있다."]]},
+  {"id":"pm13","n":13,"type":"body","topic":"Public Transportation","topicKo":"대중교통","s":[
+   ["Public transportation can [alleviate] urban [congestion].","대중교통은 도시의 교통 혼잡을 완화할 수 있다."],
+   ["Accessible services reduce [dependence] on private vehicles.","접근하기 쉬운 서비스는 개인 차량에 대한 의존을 줄인다."],
+   ["For instance, efficient railway systems can [accommodate] numerous passengers simultaneously.","예를 들어 효율적인 철도 시스템은 많은 승객을 동시에 수용할 수 있다."],
+   ["Consequently, public investment can [enhance] mobility and [curb] environmental [degradation].","따라서 공공 투자는 이동성을 높이고 환경 악화를 억제할 수 있다."]]},
+  {"id":"pm14","n":14,"type":"body","topic":"Renewable Energy","topicKo":"재생에너지","s":[
+   ["Renewable energy can [mitigate] climate change.","재생에너지는 기후변화를 완화할 수 있다."],
+   ["It [diminishes|diminish] dependence on [finite] fossil fuels.","한정된 화석연료에 대한 의존을 감소시킨다."],
+   ["For example, solar panels can [generate] electricity without direct carbon emissions.","예를 들어 태양광 패널은 직접적인 탄소 배출 없이 전기를 생산할 수 있다."],
+   ["Thus, renewable energy can [facilitate] a transition toward a more [sustainable] society.","따라서 재생에너지는 지속 가능한 사회로의 전환을 촉진할 수 있다."]]},
+  {"id":"pm15","n":15,"type":"body","topic":"Plastic Waste","topicKo":"플라스틱 폐기물","s":[
+   ["Plastic waste poses a [significant] environmental threat.","플라스틱 폐기물은 중대한 환경 위협이다."],
+   ["Its persistence can [disrupt] ecosystems and [endanger] wildlife.","오랫동안 분해되지 않는 특성은 생태계를 교란하고 야생동물을 위험에 빠뜨릴 수 있다."],
+   ["For instance, marine animals may [ingest] discarded plastic.","예를 들어 해양동물은 버려진 플라스틱을 삼킬 수 있다."],
+   ["Therefore, reducing disposable products can [prevent] unnecessary harm and [preserve] biodiversity.","따라서 일회용품을 줄이면 불필요한 피해를 예방하고 생물다양성을 보존할 수 있다."]]},
+  {"id":"pm16","n":16,"type":"body","topic":"Space Exploration","topicKo":"우주 탐사","s":[
+   ["Space exploration can [accelerate] technological advancement.","우주 탐사는 기술 발전을 가속할 수 있다."],
+   ["Its challenges [necessitate] innovative solutions.","우주 탐사의 어려움은 혁신적인 해결책을 필요로 한다."],
+   ["For example, space missions may [stimulate] improvements in water purification systems.","예를 들어 우주 임무는 정수 시스템의 개선을 촉진할 수 있다."],
+   ["Consequently, such investments can [yield] [substantial] benefits and [expand] scientific knowledge.","결과적으로 이러한 투자는 상당한 이익을 창출하고 과학 지식을 확장할 수 있다."]]},
+  {"id":"pm17","n":17,"type":"body","topic":"Online Learning","topicKo":"온라인 학습","s":[
+   ["Online learning can [eliminate] geographical barriers.","온라인 학습은 지리적 장벽을 없앨 수 있다."],
+   ["It provides [flexible] access to educational resources.","교육 자료에 유연하게 접근할 수 있도록 한다."],
+   ["For instance, students in remote areas can [participate] in [specialized] courses.","예를 들어 외딴 지역의 학생들은 전문 강좌에 참여할 수 있다."],
+   ["Therefore, digital education can [broaden] opportunities and reduce educational [disparities|disparity].","따라서 디지털 교육은 기회를 확대하고 교육 격차를 줄일 수 있다."]]},
+  {"id":"pm18","n":18,"type":"body","topic":"Physical Education","topicKo":"체육교육","s":[
+   ["Physical education is [essential] for [holistic] development.","체육교육은 전인적 발달에 필수적이다."],
+   ["Regular exercise can [enhance] concentration and [strengthen] [resilience].","규칙적인 운동은 집중력을 향상시키고 회복탄력성을 강화할 수 있다."],
+   ["For instance, team sports encourage students to [overcome] setbacks.","예를 들어 팀 스포츠는 학생들이 좌절을 극복하도록 장려한다."],
+   ["Accordingly, physical education can [cultivate] perseverance and [promote] psychological well-being.","따라서 체육교육은 인내심을 기르고 정신적 건강을 증진할 수 있다."]]},
+  {"id":"pm19","n":19,"type":"body","topic":"Financial Education","topicKo":"금융교육","s":[
+   ["Financial education can [empower] young people.","금융교육은 청소년의 역량을 강화할 수 있다."],
+   ["It enables them to [evaluate] risks and [allocate] resources responsibly.","위험을 평가하고 자원을 책임감 있게 배분하도록 한다."],
+   ["For instance, budgeting lessons can [prevent] [impulsive] spending.","예를 들어 예산 관리 교육은 충동적인 소비를 예방할 수 있다."],
+   ["Thus, financial literacy can [foster] independence and [safeguard] future stability.","따라서 금융 이해력은 자립심을 기르고 미래의 안정성을 보호할 수 있다."]]},
+  {"id":"pm20","n":20,"type":"body","topic":"Volunteering","topicKo":"봉사활동","s":[
+   ["Volunteering can [cultivate] social responsibility.","봉사활동은 사회적 책임감을 기를 수 있다."],
+   ["Direct involvement helps individuals [recognize] the challenges faced by others.","직접 참여함으로써 다른 사람들이 겪는 어려움을 인식할 수 있다."],
+   ["For instance, community service can [expose] students to social [inequality].","예를 들어 지역사회 봉사는 학생들이 사회적 불평등을 접하도록 한다."],
+   ["Consequently, volunteering can [strengthen] [empathy] and [foster] [civic engagement].","결과적으로 봉사활동은 공감 능력을 강화하고 시민 참여를 촉진할 수 있다."]]},
+  {"id":"pm21","n":21,"type":"body","topic":"Privacy","topicKo":"개인정보 보호","s":[
+   ["Privacy protection is [crucial] in the digital era.","개인정보 보호는 디지털 시대에 매우 중요하다."],
+   ["[Unrestricted] data collection can [compromise] individual autonomy.","제한 없는 정보 수집은 개인의 자율성을 저해할 수 있다."],
+   ["For instance, companies may [exploit] personal information for targeted advertising.","예를 들어 기업은 맞춤형 광고를 위해 개인정보를 악용할 수 있다."],
+   ["Therefore, [stringent] regulations can [safeguard] privacy and [reinforce] consumer trust.","따라서 엄격한 규제는 개인정보를 보호하고 소비자의 신뢰를 강화할 수 있다."]]},
+  {"id":"pm22","n":22,"type":"body","topic":"Advertising","topicKo":"광고","s":[
+   ["Advertising can [manipulate] consumer behavior.","광고는 소비자의 행동을 조종할 수 있다."],
+   ["Persuasive messages may [distort] perceptions of necessity.","설득적인 메시지는 필요성에 대한 인식을 왜곡할 수 있다."],
+   ["For instance, [exaggerated] claims can [induce] unnecessary purchases.","예를 들어 과장된 주장은 불필요한 구매를 유도할 수 있다."],
+   ["Consequently, stricter regulations can [curb] [deceptive] practices and protect [vulnerable] consumers.","따라서 더 엄격한 규제는 기만적인 행위를 억제하고 취약한 소비자를 보호할 수 있다."]]},
+  {"id":"pm23","n":23,"type":"body","topic":"Video Games","topicKo":"비디오 게임","s":[
+   ["Video games can [enhance] [cognitive] abilities.","비디오 게임은 인지 능력을 향상시킬 수 있다."],
+   ["Strategic challenges require players to [evaluate] alternatives and [anticipate] consequences.","전략적 과제는 플레이어가 대안을 평가하고 결과를 예측하도록 요구한다."],
+   ["For instance, simulation games encourage efficient resource management.","예를 들어 시뮬레이션 게임은 효율적인 자원 관리를 장려한다."],
+   ["Thus, appropriate gaming can [strengthen] problem-solving skills and [facilitate] strategic thinking.","따라서 적절한 게임 활동은 문제 해결 능력을 강화하고 전략적 사고를 촉진할 수 있다."]]},
+  {"id":"pm24","n":24,"type":"body","topic":"Reading","topicKo":"독서","s":[
+   ["Reading can [broaden] intellectual horizons.","독서는 지적 시야를 넓힐 수 있다."],
+   ["Diverse narratives [expose] individuals to unfamiliar [perspectives|perspective].","다양한 이야기는 익숙하지 않은 관점을 접하게 한다."],
+   ["For example, historical novels can [illuminate] complex social conflicts.","예를 들어 역사소설은 복잡한 사회적 갈등을 명확히 이해하게 해 준다."],
+   ["Consequently, reading can [deepen] understanding and [cultivate] intellectual [curiosity].","결과적으로 독서는 이해를 심화하고 지적 호기심을 기를 수 있다."]]},
+  {"id":"pm25","n":25,"type":"body","topic":"The Value of Failure","topicKo":"실패의 가치","s":[
+   ["Failure can [facilitate] personal development.","실패는 개인의 발전을 촉진할 수 있다."],
+   ["It encourages individuals to [identify] weaknesses and [reassess] their strategies.","약점을 파악하고 전략을 재평가하도록 장려한다."],
+   ["For instance, unsuccessful experiments may [reveal] flaws in scientific assumptions.","예를 들어 실패한 실험은 과학적 가정의 결함을 드러낼 수 있다."],
+   ["Therefore, failure can [stimulate] innovation and [cultivate] [resilience].","따라서 실패는 혁신을 촉진하고 회복탄력성을 기를 수 있다."]]},
+  {"id":"pm26","n":26,"type":"body","topic":"Cultural Diversity","topicKo":"문화적 다양성","s":[
+   ["Cultural diversity can [enrich] society.","문화적 다양성은 사회를 풍요롭게 할 수 있다."],
+   ["Exposure to different traditions helps individuals [challenge] [preconceived] assumptions.","다양한 전통을 접하면 미리 형성된 선입견에 의문을 제기할 수 있다."],
+   ["For instance, multicultural education can [dismantle] harmful stereotypes.","예를 들어 다문화 교육은 해로운 고정관념을 해체할 수 있다."],
+   ["Consequently, diversity can [foster] mutual understanding and [promote] social [cohesion].","따라서 다양성은 상호 이해를 조성하고 사회적 결속을 촉진할 수 있다."]]},
+  {"id":"pm27","n":27,"type":"body","topic":"School Rules","topicKo":"학교 규칙","s":[
+   ["Overly restrictive rules may [inhibit] students' independence.","지나치게 제한적인 규칙은 학생들의 자립성을 저해할 수 있다."],
+   ["Constant supervision can [diminish] opportunities for [autonomous] decision-making.","지속적인 감독은 자율적인 의사결정의 기회를 줄인다."],
+   ["For example, [rigid] schedules may [discourage] personal [initiative].","예를 들어 경직된 일정은 자발적인 주도성을 꺾을 수 있다."],
+   ["Therefore, flexible regulations can [cultivate] responsibility and [empower] students.","따라서 유연한 규칙은 책임감을 기르고 학생들의 역량을 강화할 수 있다."]]},
+  {"id":"pm28","n":28,"type":"body","topic":"Fast Fashion","topicKo":"패스트패션","s":[
+   ["Fast fashion can [exacerbate] environmental [degradation].","패스트패션은 환경 악화를 심화시킬 수 있다."],
+   ["Cheap production encourages [excessive] consumption and waste.","저렴한 생산은 과도한 소비와 낭비를 조장한다."],
+   ["For instance, discarded clothing may [accumulate] in landfills.","예를 들어 버려진 의류는 매립지에 쌓일 수 있다."],
+   ["Therefore, sustainable fashion can [curb] waste and [conserve] valuable resources.","따라서 지속 가능한 패션은 폐기물을 억제하고 귀중한 자원을 보존할 수 있다."]]},
+  {"id":"pm29","n":29,"type":"body","topic":"Zoos","topicKo":"동물원","s":[
+   ["Zoos may [compromise] animal welfare.","동물원은 동물 복지를 저해할 수 있다."],
+   ["Restricted environments can [deprive] animals of natural behaviors.","제한된 환경은 동물의 자연스러운 행동을 빼앗을 수 있다."],
+   ["For instance, large predators may lack [adequate] space to roam.","예를 들어 대형 포식동물은 돌아다닐 충분한 공간이 부족할 수 있다."],
+   ["Consequently, poorly designed [captivity] can [undermine] physical health and [impair] psychological well-being.","따라서 부적절하게 설계된 사육 환경은 신체 건강을 약화시키고 정신적 건강을 손상시킬 수 있다."]]},
+  {"id":"pm30","n":30,"type":"body","topic":"Scientific Research","topicKo":"과학 연구","s":[
+   ["Scientific research can [address] [pressing] social challenges.","과학 연구는 시급한 사회문제를 해결할 수 있다."],
+   ["Systematic investigation helps researchers [identify] causes and [formulate] effective solutions.","체계적인 조사는 연구자들이 원인을 파악하고 효과적인 해결책을 수립하도록 돕는다."],
+   ["For instance, medical research can [facilitate] disease prevention.","예를 들어 의학 연구는 질병 예방을 촉진할 수 있다."],
+   ["Consequently, scientific investment can [enhance] public welfare and [accelerate] progress.","따라서 과학 투자는 공공 복지를 향상시키고 발전을 가속할 수 있다."]]},
+  {"id":"pm31","n":31,"type":"body","topic":"School Lunches","topicKo":"학교 급식","s":[
+   ["[Nutritious] school meals can [enhance] academic performance.","영양가 있는 학교 급식은 학업 성취도를 향상시킬 수 있다."],
+   ["Balanced diets provide [essential] nutrients that [sustain] concentration.","균형 잡힌 식단은 집중력을 유지하는 필수 영양소를 제공한다."],
+   ["For instance, adequate meals may [prevent] [fatigue] during lessons.","예를 들어 충분한 식사는 수업 중 피로를 예방할 수 있다."],
+   ["Therefore, accessible school meals can [promote] health and reduce educational [disadvantages|disadvantage].","따라서 접근 가능한 학교 급식은 건강을 증진하고 교육적 불이익을 줄일 수 있다."]]},
+  {"id":"pm32","n":32,"type":"body","topic":"Public Libraries","topicKo":"공공도서관","s":[
+   ["Public libraries can [democratize] access to knowledge.","공공도서관은 지식에 대한 접근을 보편화할 수 있다."],
+   ["Free resources help [eliminate] financial barriers.","무료 자료는 경제적 장벽을 없애는 데 도움을 준다."],
+   ["For instance, [disadvantaged] students can [utilize] educational materials without purchasing them.","예를 들어 취약계층 학생들은 교육 자료를 구매하지 않고 활용할 수 있다."],
+   ["Accordingly, libraries can [broaden] opportunities and [foster] lifelong learning.","따라서 도서관은 기회를 확대하고 평생학습을 촉진할 수 있다."]]},
+  {"id":"pm33","n":33,"type":"body","topic":"Misinformation","topicKo":"허위정보","s":[
+   ["Misinformation can [erode] public trust.","허위정보는 대중의 신뢰를 점진적으로 약화시킬 수 있다."],
+   ["Misleading claims [distort] perceptions and [impair] informed decision-making.","오해를 일으키는 주장은 인식을 왜곡하고 합리적인 의사결정을 저해한다."],
+   ["For instance, [fabricated] health advice may [induce] dangerous behavior.","예를 들어 조작된 건강 정보는 위험한 행동을 유도할 수 있다."],
+   ["Therefore, media literacy can [counteract] misinformation and [reinforce] critical thinking.","따라서 미디어 이해력은 허위정보에 대응하고 비판적 사고를 강화할 수 있다."]]},
+  {"id":"pm34","n":34,"type":"body","topic":"Punishment","topicKo":"처벌","s":[
+   ["Severe punishment does not necessarily [deter] misconduct.","가혹한 처벌이 반드시 잘못된 행동을 억제하는 것은 아니다."],
+   ["It may [intensify] resentment without addressing [underlying] causes.","근본 원인을 해결하지 못한 채 반감을 심화시킬 수 있다."],
+   ["For instance, excluding disruptive students may [exacerbate] their isolation.","예를 들어 문제 행동을 하는 학생을 배제하면 고립이 악화될 수 있다."],
+   ["Consequently, constructive [intervention] can [facilitate] [rehabilitation] and [prevent] recurring problems.","따라서 건설적인 개입은 교정과 회복을 촉진하고 문제의 반복을 예방할 수 있다."]]},
+  {"id":"pm35","n":35,"type":"body","topic":"Global Cooperation","topicKo":"국제 협력","s":[
+   ["International cooperation is [imperative] for resolving global challenges.","국제 협력은 세계적인 문제를 해결하는 데 반드시 필요하다."],
+   ["Shared resources can [amplify] [collective] capabilities.","공유된 자원은 집단의 역량을 증대시킬 수 있다."],
+   ["For instance, countries can [coordinate] disaster relief efforts.","예를 들어 국가들은 재난 구호 활동을 조율할 수 있다."],
+   ["Consequently, collaboration can [accelerate] recovery and [reinforce] global [solidarity].","따라서 협력은 회복을 가속하고 국제적 연대를 강화할 수 있다."]]},
+  {"id":"pm36","n":36,"type":"body","topic":"Creativity","topicKo":"창의성","s":[
+   ["Creativity can [drive] meaningful innovation.","창의성은 의미 있는 혁신을 이끌 수 있다."],
+   ["It enables individuals to [challenge] [conventional] assumptions and [devise] alternative solutions.","기존의 관습적인 가정에 의문을 제기하고 대안적인 해결책을 고안하도록 한다."],
+   ["For instance, innovative designs can [transform] discarded materials into useful products.","예를 들어 혁신적인 디자인은 버려진 재료를 유용한 제품으로 바꿀 수 있다."],
+   ["Thus, creativity can [generate] opportunities and [stimulate] progress.","따라서 창의성은 기회를 창출하고 발전을 촉진할 수 있다."]]},
+
+  {"id":"pm37","n":37,"type":"intro","topic":"Artificial Intelligence","topicKo":"인공지능","s":[
+   ["The rapid [advancement] of artificial intelligence has [transformed|transform] modern society.","인공지능의 급속한 발전은 현대사회를 변화시켰다."],
+   ["However, its widespread [adoption] raises [substantial] concerns regarding employment.","그러나 광범위한 도입은 고용에 관한 상당한 우려를 일으킨다."],
+   ["We firmly [maintain] that appropriate regulations are [essential] to [safeguard] human interests.","우리는 인간의 이익을 보호하기 위해 적절한 규제가 필수적이라고 확고히 주장한다."]]},
+  {"id":"pm38","n":38,"type":"intro","topic":"Education","topicKo":"교육","s":[
+   ["Education plays a [pivotal] role in shaping society.","교육은 사회를 형성하는 데 핵심적인 역할을 한다."],
+   ["Nevertheless, [conventional] teaching methods may [restrict] individual potential.","그러나 전통적인 교육 방식은 개인의 잠재력을 제한할 수 있다."],
+   ["We [contend] that educational systems should [prioritize] creativity and [facilitate] intellectual development.","우리는 교육 시스템이 창의성을 우선시하고 지적 발달을 촉진해야 한다고 주장한다."]]},
+  {"id":"pm39","n":39,"type":"intro","topic":"Social Media","topicKo":"소셜미디어","s":[
+   ["Social media has become an [integral] part of [contemporary] life.","소셜미디어는 현대 생활의 필수적인 부분이 되었다."],
+   ["Despite its convenience, excessive exposure may have [adverse] consequences.","편리함에도 불구하고 과도한 노출은 부정적인 결과를 초래할 수 있다."],
+   ["We [advocate] reasonable restrictions to [mitigate] potential harm and [preserve] emotional well-being.","우리는 잠재적인 피해를 완화하고 정서적 건강을 지키기 위해 합리적인 규제를 지지한다."]]},
+  {"id":"pm40","n":40,"type":"intro","topic":"Climate Change","topicKo":"기후변화","s":[
+   ["Climate change represents an [unprecedented] global challenge.","기후변화는 전례 없는 세계적 문제이다."],
+   ["Its consequences [threaten] both environmental stability and human welfare.","그 결과는 환경의 안정성과 인간의 복지를 모두 위협한다."],
+   ["We firmly [assert] that immediate [intervention] is [imperative] to [prevent] [irreversible] damage.","우리는 돌이킬 수 없는 피해를 예방하기 위해 즉각적인 개입이 반드시 필요하다고 단언한다."]]},
+  {"id":"pm41","n":41,"type":"intro","topic":"Equality","topicKo":"평등","s":[
+   ["Equality is a [fundamental] principle of a just society.","평등은 정의로운 사회의 근본 원칙이다."],
+   ["Yet significant [disparities|disparity] continue to [restrict] opportunities.","그러나 상당한 격차는 계속해서 기회를 제한한다."],
+   ["We [maintain] that governments should [implement] policies that [promote] [equitable] access to essential resources.","우리는 정부가 필수 자원에 대한 공평한 접근을 촉진하는 정책을 시행해야 한다고 주장한다."]]},
+  {"id":"pm42","n":42,"type":"intro","topic":"Animal Rights","topicKo":"동물의 권리","s":[
+   ["Human activities frequently [compromise] animal welfare.","인간의 활동은 종종 동물 복지를 저해한다."],
+   ["Although scientific and economic benefits deserve [consideration], ethical [obligations|obligation] cannot be [disregarded|disregard].","과학적·경제적 이익도 고려할 가치가 있지만 윤리적 의무를 무시해서는 안 된다."],
+   ["We [contend] that society must [prioritize] [humane] and [sustainable] alternatives.","우리는 사회가 인도적이고 지속 가능한 대안을 우선시해야 한다고 주장한다."]]},
+  {"id":"pm43","n":43,"type":"intro","topic":"Technology","topicKo":"기술 발전","s":[
+   ["Technological innovation has [revolutionized|revolutionize] everyday life.","기술 혁신은 일상생활을 혁명적으로 변화시켰다."],
+   ["Nevertheless, progress does not automatically [guarantee] [beneficial] outcomes.","그러나 발전이 자동으로 유익한 결과를 보장하는 것은 아니다."],
+   ["We argue that responsible innovation is [indispensable] to [maximize] advantages and [minimize] potential risks.","우리는 이점을 극대화하고 잠재적인 위험을 최소화하기 위해 책임 있는 혁신이 필수적이라고 주장한다."]]},
+  {"id":"pm44","n":44,"type":"intro","topic":"Freedom and Regulation","topicKo":"자유와 규제","s":[
+   ["Individual freedom is an [indispensable] [component] of democracy.","개인의 자유는 민주주의의 필수 구성 요소이다."],
+   ["However, unrestricted freedom may [infringe] upon others' rights.","그러나 제한 없는 자유는 타인의 권리를 침해할 수 있다."],
+   ["We [propose] a balanced approach that [reconciles|reconcile] personal [autonomy] with collective responsibility.","우리는 개인의 자율성과 공동체의 책임을 조화시키는 균형 잡힌 접근법을 제안한다."]]},
+  {"id":"pm45","n":45,"type":"intro","topic":"Public Health","topicKo":"공중 보건","s":[
+   ["Public health is [intrinsically] linked to social [prosperity].","공중 보건은 사회적 번영과 본질적으로 연결되어 있다."],
+   ["Preventable diseases can [impose] substantial economic burdens.","예방 가능한 질병은 상당한 경제적 부담을 지울 수 있다."],
+   ["We [advocate] [proactive] policies that [enhance] accessibility, [facilitate] prevention, and [safeguard] vulnerable populations.","우리는 접근성을 높이고 예방을 촉진하며 취약계층을 보호하는 선제적 정책을 지지한다."]]},
+  {"id":"pm46","n":46,"type":"intro","topic":"Competition","topicKo":"경쟁","s":[
+   ["Competition is often [perceived|perceive] as a [catalyst] for success.","경쟁은 흔히 성공의 촉매제로 인식된다."],
+   ["However, excessive [rivalry] can [undermine] cooperation and emotional stability.","그러나 과도한 경쟁은 협력과 정서적 안정성을 약화시킬 수 있다."],
+   ["We [contend] that constructive competition should [foster] growth rather than [exacerbate] inequality.","우리는 건설적인 경쟁이 불평등을 악화시키기보다 성장을 촉진해야 한다고 주장한다."]]},
+  {"id":"pm47","n":47,"type":"intro","topic":"Globalization","topicKo":"세계화","s":[
+   ["Globalization has [intensified|intensify] connections between nations.","세계화는 국가 간 연결을 강화했다."],
+   ["While it generates [substantial] opportunities, it may also [exacerbate] economic [disparities|disparity].","상당한 기회를 창출하는 동시에 경제적 격차를 악화시킬 수도 있다."],
+   ["We [maintain] that international cooperation is [crucial] to ensure [equitable] development.","우리는 공평한 발전을 보장하기 위해 국제 협력이 매우 중요하다고 주장한다."]]},
+  {"id":"pm48","n":48,"type":"intro","topic":"Social Responsibility","topicKo":"사회적 책임","s":[
+   ["Modern society faces increasingly [complex] challenges.","현대사회는 점점 복잡해지는 문제에 직면해 있다."],
+   ["Individual actions can have [far-reaching] consequences for entire communities.","개인의 행동은 공동체 전체에 광범위한 영향을 미칠 수 있다."],
+   ["We [assert] that cultivating social responsibility is [essential] to [reinforce] [collective] welfare and [foster] sustainable progress.","우리는 공동체의 복지를 강화하고 지속 가능한 발전을 촉진하기 위해 사회적 책임감을 기르는 것이 필수적이라고 단언한다."]]},
+
+  {"id":"pm49","n":49,"type":"conclusion","topic":"Education","topicKo":"교육","s":[
+   ["In conclusion, educational reform can [enhance] learning and [cultivate] individual potential.","결론적으로 교육 개혁은 학습을 향상시키고 개인의 잠재력을 기를 수 있다."],
+   ["Its long-term benefits [outweigh] potential limitations.","장기적인 이점은 잠재적인 한계보다 크다."],
+   ["Therefore, we firmly [maintain] that adopting more [flexible] educational approaches is both [beneficial] and necessary.","따라서 우리는 더욱 유연한 교육 방식을 도입하는 것이 유익하고 필요하다고 확고히 주장한다."]]},
+  {"id":"pm50","n":50,"type":"conclusion","topic":"Environmental Protection","topicKo":"환경보호","s":[
+   ["Ultimately, environmental protection is not merely [desirable] but [imperative].","궁극적으로 환경보호는 단순히 바람직한 것이 아니라 반드시 필요한 것이다."],
+   ["Effective regulations can [mitigate] ecological damage and [preserve] essential resources.","효과적인 규제는 생태계 피해를 완화하고 필수 자원을 보존할 수 있다."],
+   ["Therefore, immediate action is [justified|justify] to [safeguard] the welfare of future generations.","따라서 미래 세대의 복지를 보호하기 위한 즉각적인 행동은 정당하다."]]},
+  {"id":"pm51","n":51,"type":"conclusion","topic":"Artificial Intelligence","topicKo":"인공지능","s":[
+   ["To summarize, artificial intelligence offers [substantial] opportunities despite its [inherent] risks.","요약하면 인공지능은 내재된 위험에도 불구하고 상당한 기회를 제공한다."],
+   ["Appropriate regulations can [curb] misuse without [inhibiting|inhibit] innovation.","적절한 규제는 혁신을 저해하지 않으면서 오용을 억제할 수 있다."],
+   ["Accordingly, a balanced approach remains the most [viable] and [sustainable] solution.","따라서 균형 잡힌 접근법이 가장 실현 가능하고 지속 가능한 해결책이다."]]},
+  {"id":"pm52","n":52,"type":"conclusion","topic":"Social Media","topicKo":"소셜미디어","s":[
+   ["As these arguments show, unrestricted social media use can [compromise] adolescent well-being.","이러한 주장들이 보여 주듯 제한 없는 소셜미디어 사용은 청소년의 건강을 저해할 수 있다."],
+   ["Reasonable restrictions can [alleviate] these concerns without eliminating its advantages.","합리적인 규제는 장점을 없애지 않으면서 이러한 우려를 완화할 수 있다."],
+   ["Hence, we [advocate] a [proportionate] response that [prioritizes|prioritize] safety and [preserves|preserve] accessibility.","따라서 우리는 안전을 우선시하고 접근성을 유지하는 비례적인 대응을 지지한다."]]},
+  {"id":"pm53","n":53,"type":"conclusion","topic":"Equality","topicKo":"평등","s":[
+   ["Taken together, these arguments [demonstrate] the importance of equitable opportunities.","이러한 주장들을 종합하면 공평한 기회의 중요성이 입증된다."],
+   ["Addressing inequality can [empower] disadvantaged individuals and [strengthen] social [cohesion].","불평등을 해결하면 취약계층의 역량을 강화하고 사회적 결속을 높일 수 있다."],
+   ["Therefore, policies that [eliminate] unnecessary barriers are both [justifiable] and [indispensable].","따라서 불필요한 장벽을 제거하는 정책은 정당하고 필수적이다."]]},
+  {"id":"pm54","n":54,"type":"conclusion","topic":"Animal Welfare","topicKo":"동물 복지","s":[
+   ["Ultimately, scientific progress does not [necessitate] unnecessary suffering.","궁극적으로 과학 발전이 불필요한 고통을 반드시 필요로 하는 것은 아니다."],
+   ["[Viable] alternatives can [reconcile] innovation with ethical responsibility.","실현 가능한 대안은 혁신과 윤리적 책임을 조화시킬 수 있다."],
+   ["Therefore, prioritizing humane practices is a [pragmatic] and morally [defensible] approach that [preserves|preserve] animal welfare.","따라서 인도적인 방식을 우선시하는 것은 동물 복지를 지키는 실용적이고 도덕적으로 정당한 접근법이다."]]},
+  {"id":"pm55","n":55,"type":"conclusion","topic":"Freedom of Speech","topicKo":"표현의 자유","s":[
+   ["In essence, freedom of speech [reinforces|reinforce] democratic accountability.","본질적으로 표현의 자유는 민주주의의 책임성을 강화한다."],
+   ["Although reasonable limitations may be [warranted], excessive restrictions can [undermine] individual autonomy.","합리적인 제한은 정당할 수 있지만 과도한 규제는 개인의 자율성을 약화시킬 수 있다."],
+   ["Therefore, we must [safeguard] free expression while [mitigating|mitigate] its potential [adverse] consequences.","따라서 잠재적인 부정적 결과를 완화하면서 표현의 자유를 보호해야 한다."]]},
+  {"id":"pm56","n":56,"type":"conclusion","topic":"Public Health","topicKo":"공중 보건","s":[
+   ["On balance, [preventive] healthcare provides [substantial] social and economic benefits.","종합적으로 볼 때 예방적 의료는 상당한 사회적·경제적 이점을 제공한다."],
+   ["It can [alleviate] financial burdens and [enhance] public welfare.","경제적 부담을 완화하고 공공 복지를 향상시킬 수 있다."],
+   ["Accordingly, governments should [allocate] sufficient resources to [facilitate] prevention and [promote] accessibility.","따라서 정부는 예방을 촉진하고 접근성을 높이기 위해 충분한 자원을 배분해야 한다."]]},
+  {"id":"pm57","n":57,"type":"conclusion","topic":"Competition","topicKo":"경쟁","s":[
+   ["In light of these arguments, constructive competition can [stimulate] achievement and [cultivate] [resilience].","이러한 주장에 비추어 볼 때 건설적인 경쟁은 성취를 촉진하고 회복탄력성을 기를 수 있다."],
+   ["However, excessive pressure may [compromise] well-being.","그러나 과도한 압박은 건강과 행복을 저해할 수 있다."],
+   ["Therefore, a balanced system that [prioritizes|prioritize] personal growth is more [advantageous] and [sustainable].","따라서 개인의 성장을 우선시하는 균형 잡힌 시스템이 더욱 유리하고 지속 가능하다."]]},
+  {"id":"pm58","n":58,"type":"conclusion","topic":"Scientific Progress","topicKo":"과학 발전","s":[
+   ["Overall, scientific research can [generate] [transformative] solutions to [pressing] challenges.","전반적으로 과학 연구는 시급한 문제에 혁신적인 해결책을 만들어낼 수 있다."],
+   ["Its potential benefits [justify] continued investment.","잠재적인 이점은 지속적인 투자를 정당화한다."],
+   ["Therefore, responsible research remains [crucial] to [accelerate] innovation, [expand] knowledge, and [enhance] human welfare.","따라서 책임 있는 연구는 혁신을 가속하고 지식을 확장하며 인간의 복지를 향상시키는 데 매우 중요하다."]]},
+  {"id":"pm59","n":59,"type":"conclusion","topic":"Global Cooperation","topicKo":"국제 협력","s":[
+   ["All things considered, international cooperation can [amplify] collective capabilities and [facilitate] effective solutions.","모든 것을 고려하면 국제 협력은 집단의 역량을 증대시키고 효과적인 해결책을 촉진할 수 있다."],
+   ["Isolation may instead [exacerbate] existing challenges.","반대로 고립은 기존 문제를 악화시킬 수 있다."],
+   ["Therefore, strengthening global partnerships is [imperative] to [foster] stability and [sustain] long-term progress.","따라서 세계적 협력 관계를 강화하는 것은 안정성을 조성하고 장기적인 발전을 유지하는 데 반드시 필요하다."]]},
+  {"id":"pm60","n":60,"type":"conclusion","topic":"Social Progress","topicKo":"사회 발전","s":[
+   ["Ultimately, meaningful progress requires more than immediate benefits.","궁극적으로 의미 있는 발전에는 즉각적인 이익 이상의 것이 필요하다."],
+   ["We must [evaluate] long-term consequences and [prioritize] collective welfare.","우리는 장기적인 결과를 평가하고 공동체의 복지를 우선시해야 한다."],
+   ["Therefore, policies that [reconcile] individual interests with social responsibility offer the most [equitable], [viable], and [sustainable] outcomes.","따라서 개인의 이익과 사회적 책임을 조화시키는 정책이 가장 공평하고 실현 가능하며 지속 가능한 결과를 제공한다."]]}
+ ]
+}

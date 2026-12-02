@@ -1,10 +1,11 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><title>디베이트 스타즈</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F2F4F1"><meta name="description" content="영어 디베이트 쉐도잉 연습 — 표현 학습, 말하기 20개 주제, 모의토론, 토론배틀"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="ko"><head><meta charset=utf8><title>디베이트 스타즈</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F2F4F1"><meta name="description" content="영어 디베이트 쉐도잉 연습 — Language Lab(문단 암기·고급 어휘), 말하기 20개 주제, 모의토론, 토론배틀"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&family=Noto+Sans+KR:wght@800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="lab/lab.css">
 <style>
 /* Layout: a speaker's script on a lectern — logo + competition banners on top, one reading column, a compact control rail fixed at the bottom */
 :root{
@@ -64,6 +65,8 @@ header .logo img{display:block;height:46px;width:auto}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 1 0}
 .tabs button span{font-size:clamp(11px,3.1vw,13px);overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .tabs button svg{flex:none}
+.tabs button[data-tab="phrases"]{flex-grow:1.4}
+.tabs button[data-tab="phrases"] span{letter-spacing:-.03em}
 :is(.tabs button,.ctl button,.ctl select,.topic select,.line):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .topic{margin:12px 0 4px}
 .divseg{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
@@ -209,7 +212,7 @@ body.stage-live .wrap{padding-top:8px}
   </header>
   <div id="warn" class="warn" hidden></div>
   <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-tab="phrases"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5v13c-3.5-2-6.5-2-9-1z"/><path d="M21 5.5c-2.5-1-5.5-1-9 1v13c3.5-2 6.5-2 9-1z"/></svg><span>표현 학습</span></button>
+    <button role="tab" aria-selected="true" data-tab="phrases"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3"/><path d="M7.2 14h9.6"/></svg><span>Language Lab</span></button>
     <button role="tab" aria-selected="false" data-tab="speech"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg><span>말하기</span></button>
     <button role="tab" aria-selected="false" data-tab="stage"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h12v8H8l-3 3v-3H3z"/><path d="M15 9h6v8h-2v3l-3-3h-5v-3"/></svg><span>모의토론</span></button>
     <button role="tab" aria-selected="false" data-tab="match" id="matchTab" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l10 10"/><path d="M4 4h3l9 9"/><path d="M13 17l4-4"/><path d="M16 16l3 3"/><path d="M20 4L10 14"/><path d="M20 4h-3l-9 9"/><path d="M11 17l-4-4"/><path d="M8 16l-3 3"/></svg><span>토론배틀</span></button>
@@ -220,6 +223,8 @@ body.stage-live .wrap{padding-top:8px}
     <p class="motion" id="motion"></p><span class="caret" aria-hidden="true">▼</span>
     <select id="topic" aria-label="토론 주제 고르기"></select>
   </div>
+  <section id="labBox" hidden aria-label="Language Lab"></section>
+  <div class="lb-phrback" id="phrBack" hidden><button type="button" class="lb-back" id="phrBackBtn" aria-label="Language Lab으로 돌아가기">←</button><b>Debate Phrases</b><small>토론 핵심 문구 · 쉐도잉</small></div>
   <main id="list"></main>
   <section id="newsBox" class="news" hidden aria-label="토론 대회정보"></section>
   <div class="pmodal" id="pModal" hidden><div class="pbox"><iframe id="profFrame" title="디베이터 프로필" allow="camera"></iframe></div></div>
@@ -268,6 +273,7 @@ const TOPICS = [["d01", "초등학교 숙제 폐지", "This House would abolish 
 const $ = id => document.getElementById(id);
 const player = new Audio(); player.preload = "auto";
 player.addEventListener("play", () => { const f = document.getElementById("stageFrame"); if (f && f.getAttribute("src")) try { f.contentWindow.postMessage({ hush: 1 }, "*"); } catch (e) {} }); // 소리는 한 번에 하나만
+let labView = "lab"; /* Language Lab 탭: "lab"(Lab 화면) 또는 "phrases"(기존 표현 학습 쉐도잉) */
 let tab = "phrases", topic = "d01", doc = null, timing = null, flat = [], secs = [], idx = 0;
 let playing = false, single = false, runId = 0, gapTimer = null, barTimer = null, raf = 0;
 const cache = {};
@@ -496,8 +502,11 @@ function syncCycle(){ $("rateBtn").textContent=$("rate").value+"×"; $("repBtn")
 $("rateBtn").onclick=()=>cycle("rate"); $("repBtn").onclick=()=>cycle("rep");
 $("more").onclick=()=>{ const open=$("morePanel").hidden; $("morePanel").hidden=!open; $("more").setAttribute("aria-expanded",open); padForRail(); };
 
+/* Language Lab ↔ 기존 표현 학습(토론 핵심 문구) 전환 — lab/lab.js 가 부름 */
+window.labSetView=v=>{ labView=v==="phrases"?"phrases":"lab"; showTab(); scrollTo(0,0); };
+$("phrBackBtn").onclick=()=>{ if(window.Lab) Lab.back(); else window.labSetView("lab"); };
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
-  if(b.dataset.tab===tab) return;
+  if(b.dataset.tab===tab){ if(tab==="phrases" && window.Lab){ if(labView==="phrases") Lab.back(); else Lab.goHome(); } return; }
   tab=b.dataset.tab; store("tab",tab);
   document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
   showTab();
@@ -531,8 +540,11 @@ async function renderNews(){
 function padForRail(){ const r=$("rail"); document.querySelector(".wrap").style.paddingBottom=(r.hidden?24:r.offsetHeight+16)+"px"; }
 addEventListener("resize",padForRail);
 function showTab(){
-  const st = tab==="stage", nw = tab==="news", mt = tab==="match", other = st||nw||mt;
+  const lab = tab==="phrases" && labView!=="phrases", st = tab==="stage", nw = tab==="news", mt = tab==="match", other = st||nw||mt||lab;
   $("stageBox").hidden=!st; $("newsBox").hidden=!nw; $("matchBox").hidden=!mt; $("list").hidden=other; $("rail").hidden=other;
+  $("labBox").hidden=!lab; $("phrBack").hidden=!(tab==="phrases" && labView==="phrases");
+  if(!lab && window.Lab) Lab.stopAll();
+  if(lab && window.Lab) Lab.show();
   if(other){ stop(); $("topicBox").hidden=true; $("divBox").hidden=true; }
   if(!st && $("stageFrame").getAttribute("src")) try{ $("stageFrame").contentWindow.postMessage({hush:1},"*"); }catch(e){}
   if(st && !$("stageFrame").getAttribute("src")) $("stageFrame").src="stage.html";
@@ -611,6 +623,7 @@ $("topic").addEventListener("change",()=>{ topic=$("topic").value; store("topic"
 })();
 </script>
 
+<script src="lab/lab.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <script type="module">
 // 디베이트 매치 버튼: 공개 스위치가 켜졌거나, 이 폰에서 대회 소식 탭을 빠르게 5번 눌러 테스트 모드를 켠 경우에만 보임
@@ -626,7 +639,7 @@ import("./firebase-config.js").then(m=>{ cfg=m; apply(); if(m.firebaseConfig) ac
 async function acct(conf){
   const ab=document.getElementById("acctBtn"), box=document.getElementById("acct"), mail=document.getElementById("acctMail"), V="13.2.0";
   const [{ initializeApp }, A]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`)]);
-  const auth=A.getAuth(initializeApp(conf)); let user=null; const menu=document.getElementById("amenu");
+  const app=initializeApp(conf), auth=A.getAuth(app); let user=null; const menu=document.getElementById("amenu");
   // 계정 메뉴: 프로필 설정 / 로그아웃 / 계정 삭제
   // 프로필 설정·계정 삭제는 화면 가운데 팝업으로 (매치 탭으로 넘어가지 않음)
   const pm=document.getElementById("pModal"), pf=document.getElementById("profFrame");
@@ -642,7 +655,7 @@ async function acct(conf){
     else if(a==="logout"){ try{ await A.signOut(auth); }catch{} }
     else if(a==="delete" && confirm("계정을 삭제할까요?\n프로필·사진·참가 기록이 모두 지워지고 되돌릴 수 없어요.")) openMatch("delete"); };
   document.addEventListener("click",e=>{ if(!menu.hidden && !e.target.closest("#acct")) menu.hidden=true; });
-  A.onAuthStateChanged(auth,u=>{ user=u; if(!u) menu.hidden=true; mail.textContent=u?(u.email||""):""; document.getElementById("acctProf").hidden=!u; ab.classList.toggle("on",!!u); ab.setAttribute("aria-label",u?"내 계정 ("+(u.email||"")+")":"Google 계정으로 로그인"); box.hidden=false; });
+  A.onAuthStateChanged(auth,u=>{ user=u; window.dbsAuthState={user:u,app,V}; dispatchEvent(new CustomEvent("dbs-auth",{detail:window.dbsAuthState})); /* Language Lab 학습 기록 동기화 */ if(!u) menu.hidden=true; mail.textContent=u?(u.email||""):""; document.getElementById("acctProf").hidden=!u; ab.classList.toggle("on",!!u); ab.setAttribute("aria-label",u?"내 계정 ("+(u.email||"")+")":"Google 계정으로 로그인"); box.hidden=false; });
   ab.onclick=async()=>{
     if(user){ menu.hidden=!menu.hidden; return; }
     const p=new A.GoogleAuthProvider();
