@@ -22,7 +22,7 @@ const CONNECTORS = ["As these arguments show", "In light of these arguments", "A
 const SRS = [1, 3, 7, 14, 30];
 
 /* ---------- 콘텐츠 ---------- */
-let P = null, V = null, BY = {}, WP = {}, GOF = {}, loading = null;
+let SL = {}, P = null, V = null, BY = {}, WP = {}, GOF = {}, loading = null;
 const TOK = /\[([^\]|]+)(?:\|([^\]]+))?\]/g;
 function parseSent(en) {
   const out = []; let last = 0, m; TOK.lastIndex = 0;
@@ -44,6 +44,7 @@ function loadData() {
         BY[it.id] = it;
       });
       v.groups.forEach(g => g.words.forEach(w => (GOF[w] ||= []).push(g)));
+      fetch("data/lab/slides.json").then(r => r.ok ? r.json() : null).then(j => { if (j) SL = j.items || {}; }).catch(() => {});
     })
     .catch(e => { loading = null; throw e; });
   return loading;
@@ -290,17 +291,19 @@ function blankCheck(it) {
 function slideHTML(it) {
   const n = it.sents.length, i = ps.sl || 0;
   if (i >= n) return `<div class="lb-slide lb-end"><div class="lb-sl-top"><span class="lb-sl-k">#${pad(it.n)} ${esc(it.topic)}</span><button type="button" class="lb-ic" data-act="slclose" aria-label="닫기">✕</button></div><b class="lb-sl-done">완료</b><div class="lb-sl-flow">${it.sents.map(s => `<span>${esc(s.role)}</span>`).join("<i>→</i>")}</div><div class="lb-sl-nav"><button type="button" class="lb-btn" data-act="sl" data-d="restart">처음부터</button><button type="button" class="lb-btn primary" data-act="slclose">닫기</button></div></div>`;
-  const s = it.sents[i], shown = ps.rev, vocab = s.toks.filter(t => t.id);
+  const s = it.sents[i], shown = ps.rev, vocab = s.toks.filter(t => t.id), sl = SL[it.id];
   return `<div class="lb-slide">
     <div class="lb-sl-top"><span class="lb-sl-k">#${pad(it.n)} ${esc(it.topic)} · ${i + 1} / ${n}</span><button type="button" class="lb-ic" data-act="slclose" aria-label="닫기">✕</button></div>
     <div class="lb-sl-dots">${it.sents.map((x, j) => `<i class="${j < i ? "done" : j === i ? "cur" : ""}"></i>`).join("")}</div>
+    ${sl ? `<figure class="lb-sl-pic"><img src="${esc(sl.img)}" alt="" loading="eager"><figcaption><a href="${esc(sl.url)}" target="_blank" rel="noopener">${sl.by ? "Photo: " + esc(sl.by) : "Photo"}${sl.lic === "by" ? " · CC BY" : ""}</a></figcaption></figure>${sl.ic && sl.ic[i] ? `<div class="lb-sl-ic" aria-hidden="true">${esc(sl.ic[i])}</div>` : ""}` : ""}
     <div class="lb-sl-role">${esc(s.role)}<small>${esc((P.roleKo || {})[s.role] || "")}</small></div>
-    <p class="lb-sl-ko">${esc(s.ko)}</p>
+    ${ps.slko ? `<p class="lb-sl-ko">${esc(s.ko)}</p>` : ""}
     <div class="lb-sl-words">${vocab.map(t => `<span lang="en">${esc(t.w)}</span>`).join("")}</div>
     ${shown ? `<p class="lb-sl-en" lang="en">${sentHTML(s)}</p>` : `<p class="lb-sl-hide">영어로 말한 뒤 확인</p>`}
     <div class="lb-sl-nav">
       <button type="button" class="lb-round" data-act="sl" data-d="-1" aria-label="이전" ${i ? "" : "disabled"}>←</button>
-      ${shown ? `<button type="button" class="lb-pill" data-act="slsay">🔊 다시 듣기</button>` : `<button type="button" class="lb-pill lb-primary-pill" data-act="slrev">영어 보기</button>`}
+      <button type="button" class="lb-pill" data-act="slko" aria-pressed="${!!ps.slko}">한글</button>
+      ${shown ? `<button type="button" class="lb-pill" data-act="slsay">🔊</button>` : `<button type="button" class="lb-pill lb-primary-pill" data-act="slrev">영어 보기</button>`}
       <button type="button" class="lb-round primary" data-act="sl" data-d="1" aria-label="다음">→</button>
     </div>
   </div>`;
@@ -426,6 +429,7 @@ function act(a, ds, el) {
     case "slides": stopAll(); ps.playing = false; return openSlides();
     case "slclose": stopAll(); return closeSlides();
     case "slrev": ps.rev = true; drawSlide(); return speak(BY[route.id].sents[ps.sl].plain);
+    case "slko": ps.slko = !ps.slko; return drawSlide();
     case "slsay": stopAll(); return speak(BY[route.id].sents[ps.sl].plain);
     case "sl": { const n = BY[route.id].sents.length; stopAll();
       if (ds.d === "restart") ps.sl = 0; else ps.sl = Math.max(0, Math.min(n, (ps.sl || 0) + +ds.d));

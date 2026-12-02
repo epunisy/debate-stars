@@ -1,0 +1,702 @@
+{
+ "version": 1,
+ "note": "슬라이드 그림: img = 문단 주제 사진(Openverse, CC0/PDM/CC BY), by·lic·url = 출처 표시, ic = 문장별 그림 단서",
+ "items": {
+  "pm01": {
+   "img": "lab/img/pm01.jpg",
+   "by": "flickingerbrad",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/56155476@N08/6660141777",
+   "ic": [
+    "💻 → 📈",
+    "🧩🧩 · 🙋 📖",
+    "🖥️ 🎯 → 🧑‍🎓😟",
+    "🤝 🌈 🏫"
+   ]
+  },
+  "pm02": {
+   "img": "lab/img/pm02.jpg",
+   "by": "r.nial.bradshaw",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/33227787@N05/40420543211",
+   "ic": [
+    "📚📚📚 → 😣",
+    "⏳ 😩 → 🛌❌",
+    "📝 → 😴❌",
+    "📉📚 → 😌"
+   ]
+  },
+  "pm03": {
+   "img": "lab/img/pm03.jpg",
+   "by": "freestocks.org",
+   "lic": "cc0",
+   "url": "https://www.flickr.com/photos/135396164@N05/25574269621",
+   "ic": [
+    "📱 → ⚠️ 🧒",
+    "👀 ✨ → 🌀🧠",
+    "🖼️💅 → 😞",
+    "📱📱 → 💔 🙂⬇️"
+   ]
+  },
+  "pm04": {
+   "img": "lab/img/pm04.jpg",
+   "by": "Newcastle Libraries",
+   "lic": "pdm",
+   "url": "https://www.flickr.com/photos/39821974@N06/4087074120",
+   "ic": [
+    "👔 → ⚖️",
+    "💰↔️💸 ⬇️ · 🥊❌",
+    "🏷️👟 😓 ⬇️",
+    "🤝 💙 🏫"
+   ]
+  },
+  "pm05": {
+   "img": "lab/img/pm05.jpg",
+   "by": "The Magic Tuba Pixie",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/34017082@N06/5341070317",
+   "ic": [
+    "🤖 → ⚙️📈",
+    "🔁 → ⏰ 🗂️",
+    "🏢 📄 → ✂️",
+    "⚡ 💡"
+   ]
+  },
+  "pm06": {
+   "img": "lab/img/pm06.jpg",
+   "by": "Nicholas_T",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/14922165@N00/7926699866",
+   "ic": [
+    "📜🌍 = ❗",
+    "🚫🏭 · 🌳💧",
+    "💨📏 → ⬇️",
+    "🩹🌎 · 🛡️❤️"
+   ]
+  },
+  "pm07": {
+   "img": "lab/img/pm07.jpg",
+   "by": "Peter Mooney",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/25874444@N00/14521141912",
+   "ic": [
+    "🏃‍♂️🏃‍♀️ → 🌱",
+    "🏆 ⬆️⬆️",
+    "🧠🏅 → 💎",
+    "💪 ⏳ · 🧘"
+   ]
+  },
+  "pm08": {
+   "img": "lab/img/pm08.jpg",
+   "by": "Horia Varlan",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/10361931@N06/4273913228",
+   "ic": [
+    "🤝 → 🏆⬆️",
+    "💪 + 🩹",
+    "👥 💭💭💭 → 🧩",
+    "🧩🧩 → 💡"
+   ]
+  },
+  "pm09": {
+   "img": "lab/img/pm09.jpg",
+   "by": "kittenfc",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/53166026@N00/2684073750",
+   "ic": [
+    "🐭🧪 → ⚖️❓",
+    "🔬 ≠ 😢",
+    "🐭 → 💻",
+    "💡 = 🔬 + 💗"
+   ]
+  },
+  "pm10": {
+   "img": "lab/img/pm10.jpg",
+   "by": "DFID - UK Department for International Development",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/14214150@N02/8181907925",
+   "ic": [
+    "🗣️ = 🏛️",
+    "❓👑 · 🔍📜",
+    "📰 → 🕵️ 🙊❌",
+    "🔍 · ✅"
+   ]
+  },
+  "pm11": {
+   "img": "lab/img/pm11.jpg",
+   "by": "John Christian Fjellestad",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/61494580@N07/6215349193",
+   "ic": [
+    "💸↕️ → 🔁😞",
+    "🚪🔒",
+    "🧒📚❌",
+    "⚖️🍞 → 📈🧗"
+   ]
+  },
+  "pm12": {
+   "img": "lab/img/pm12.jpg",
+   "by": "comedy_nose",
+   "lic": "pdm",
+   "url": "https://www.flickr.com/photos/23408922@N07/3571102858",
+   "ic": [
+    "📝 → 🌀",
+    "💯💯 → 🤔❌",
+    "🧠📋 > 💡❌",
+    "🎨📚 → 🌱"
+   ]
+  },
+  "pm13": {
+   "img": "lab/img/pm13.jpg",
+   "by": "SeeMidTN.com (aka Brent)",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/94502827@N00/101527995",
+   "ic": [
+    "🚇 → 🚗🚗⬇️",
+    "🚌 → 🚗❌",
+    "🚆👥👥👥",
+    "💰 → 🛤️ · 🌫️⬇️"
+   ]
+  },
+  "pm14": {
+   "img": "lab/img/pm14.jpg",
+   "by": "Clownfish",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/39457011@N00/278588185",
+   "ic": [
+    "☀️🌬️ → 🌡️⬇️",
+    "⛽⬇️",
+    "☀️🔲 → ⚡ 💨❌",
+    "🔄 → ♻️🌍"
+   ]
+  },
+  "pm15": {
+   "img": "lab/img/pm15.jpg",
+   "by": "katerha",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/8489692@N03/5107789728",
+   "ic": [
+    "🧴 → ⚠️🌊",
+    "🧴⏳ → 🐢🐟",
+    "🐳 + 🧴 😵",
+    "🚫🥤 → 🐠🐚"
+   ]
+  },
+  "pm16": {
+   "img": "lab/img/pm16.jpg",
+   "by": "jurvetson",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/44124348109@N01/293584399",
+   "ic": [
+    "🚀 → ⏩🔧",
+    "🌌❓ → 💡",
+    "🚀 → 💧✨",
+    "💰 → 🎁 · 📚⬆️"
+   ]
+  },
+  "pm17": {
+   "img": "lab/img/pm17.jpg",
+   "by": "Spree2010",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/30098694@N02/4930763550",
+   "ic": [
+    "💻 → 🏔️🚧❌",
+    "🕒 📚",
+    "🏡🌄 → 🎓",
+    "🌐 → 🚪🚪 · ⚖️"
+   ]
+  },
+  "pm18": {
+   "img": "lab/img/pm18.jpg",
+   "by": "chipgriffin",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/79336580@N00/2929898660",
+   "ic": [
+    "⚽ = 🧠💪🫶",
+    "🏃 → 🎯 · 💪",
+    "⚽👥 → 😣➡️😤",
+    "🧗 · 😊"
+   ]
+  },
+  "pm19": {
+   "img": "lab/img/pm19.jpg",
+   "by": "Images_of_Money",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/59937401@N07/5929478505",
+   "ic": [
+    "💰📚 → 💪🧒",
+    "⚖️⚠️ · 🪙➡️📦",
+    "📒 → 🛍️❌",
+    "🦶 · 🛡️🔮"
+   ]
+  },
+  "pm20": {
+   "img": "lab/img/pm20.jpg",
+   "by": "CapeHatterasNPS",
+   "lic": "pdm",
+   "url": "https://www.flickr.com/photos/106602675@N05/51759287778",
+   "ic": [
+    "🙋 → 🫶🏘️",
+    "👀 → 😟👥",
+    "🏘️ → ⚖️❓",
+    "❤️⬆️ · 🗳️"
+   ]
+  },
+  "pm21": {
+   "img": "lab/img/pm21.jpg",
+   "by": "www.readyelements.com",
+   "lic": "cc0",
+   "url": "https://www.flickr.com/photos/155753322@N06/43712541271",
+   "ic": [
+    "🔒 = ❗📱",
+    "📥📥📥 → 🙍‍♂️🔓",
+    "🏢 → 📢🎯",
+    "📜🔒 → 🛡️ · 🤝"
+   ]
+  },
+  "pm22": {
+   "img": "lab/img/pm22.jpg",
+   "by": "waylonscott",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/84648885@N04/7759798236",
+   "ic": [
+    "📺 → 🎮🧍",
+    "💬 → 🌀 ❓",
+    "📣🔊 → 🛒❌",
+    "📜 → 🚫🎭 · 🛡️👵"
+   ]
+  },
+  "pm23": {
+   "img": "lab/img/pm23.jpg",
+   "by": "Janitors",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/65265630@N03/12285181064",
+   "ic": [
+    "🎮 → 🧠⬆️",
+    "♟️ → 🤔 · 🔮",
+    "🏙️ → 📦⚙️",
+    "🧩💡 · ♟️"
+   ]
+  },
+  "pm24": {
+   "img": "lab/img/pm24.jpg",
+   "by": "Open Grid Scheduler / Grid Engine",
+   "lic": "cc0",
+   "url": "https://www.flickr.com/photos/29155878@N03/22468805072",
+   "ic": [
+    "📖 → 🔭",
+    "📚 → 👀🌏",
+    "🏰📖 → ⚔️💡",
+    "🧠⬇️ · ❓✨"
+   ]
+  },
+  "pm25": {
+   "img": "lab/img/pm25.jpg",
+   "by": "Turinboy",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/18922948@N08/2946943615",
+   "ic": [
+    "❌ → 🌱",
+    "🔎 💔 · 🗺️🔄",
+    "🧪❌ → 🕳️",
+    "💡 · 💪🔁"
+   ]
+  },
+  "pm26": {
+   "img": "lab/img/pm26.jpg",
+   "by": "dsgetch",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/66136677@N00/29237551360",
+   "ic": [
+    "🌍🎎 → 🎁",
+    "🏮 → 🤔💭",
+    "🎓 → 🧱🔨",
+    "🤝 · 🫂"
+   ]
+  },
+  "pm27": {
+   "img": "lab/img/pm27.jpg",
+   "by": "dave_mcmt",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/30512529@N00/187427874",
+   "ic": [
+    "📏📏 → 🦶❌",
+    "👀👀 → 🤔⬇️",
+    "🗓️🔒 → 🙋❌",
+    "🔓 → 💪🧒"
+   ]
+  },
+  "pm28": {
+   "img": "lab/img/pm28.jpg",
+   "by": "FeatheredTar",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/55915190@N00/2298993649",
+   "ic": [
+    "👗👗👗 → 🌍😷",
+    "💲⬇️ → 🛍️🛍️🗑️",
+    "👕🗑️ → ⛰️",
+    "♻️👗 → 🗑️⬇️ · 💎"
+   ]
+  },
+  "pm29": {
+   "img": "lab/img/pm29.jpg",
+   "by": "leander.canaris",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/28299495@N04/3885154556",
+   "ic": [
+    "🦁🏢 → 💔",
+    "🔒 → 🦁🏃❌",
+    "🐯 📏⬇️",
+    "🏚️ → 🩺😞"
+   ]
+  },
+  "pm30": {
+   "img": "lab/img/pm30.jpg",
+   "by": "Mike Prince",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/70804987@N00/14402751216",
+   "ic": [
+    "🔬 → 🧩🌍",
+    "🔍 → 🧠📋",
+    "💉🏥 → 🦠❌",
+    "💰 → 🏥⬆️ · ⏩"
+   ]
+  },
+  "pm31": {
+   "img": "lab/img/pm31.jpg",
+   "by": "USDAgov",
+   "lic": "pdm",
+   "url": "https://www.flickr.com/photos/41284017@N08/51369985256",
+   "ic": [
+    "🍱 → 📈🎓",
+    "🥦🍎 → 🧠",
+    "🍽️ → 😴❌",
+    "🥗 → 💪 · ⚖️"
+   ]
+  },
+  "pm32": {
+   "img": "lab/img/pm32.jpg",
+   "by": "robert.claypool",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/35106989@N08/6780155266",
+   "ic": [
+    "🏛️📚 → 🙌",
+    "🆓 → 🚧💸❌",
+    "🧒📚 → 💸❌",
+    "🚪🚪 · 📚♾️"
+   ]
+  },
+  "pm33": {
+   "img": "lab/img/pm33.jpg",
+   "by": "m01229",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/39908901@N06/6923408938",
+   "ic": [
+    "📰❌ → 🤝⬇️",
+    "🌀💬 → 🧠❌",
+    "💊❌ → ⚠️",
+    "📺🎓 → 🛡️🧠"
+   ]
+  },
+  "pm34": {
+   "img": "lab/img/pm34.jpg",
+   "by": "ccPixs.com",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/86530412@N02/8213432552",
+   "ic": [
+    "⚖️💥 ≠ 🚫",
+    "😠⬆️ · 🌱❓",
+    "🚪🧍 → 😔",
+    "🤲 → 🌱 · 🔁❌"
+   ]
+  },
+  "pm35": {
+   "img": "lab/img/pm35.jpg",
+   "by": "Joelk75",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/75001512@N00/4022843344",
+   "ic": [
+    "🌍🤝 = ❗",
+    "📦📦 → 💪💪",
+    "🌊🚑 → 🌐",
+    "⏩🏗️ · 🫂🌍"
+   ]
+  },
+  "pm36": {
+   "img": "lab/img/pm36.jpg",
+   "by": "qisur",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/37657853@N07/4351196974",
+   "ic": [
+    "💡 → 🚀",
+    "❓📏 → 🛠️💡",
+    "🗑️ → 🎁",
+    "🚪✨ · 📈"
+   ]
+  },
+  "pm37": {
+   "img": "lab/img/pm37.jpg",
+   "by": "XMinusOne",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/48225359@N03/5165413719",
+   "ic": [
+    "🤖⚡ → 🌍🔄",
+    "👷❓",
+    "📜 → 🛡️🧑"
+   ]
+  },
+  "pm38": {
+   "img": "lab/img/pm38.jpg",
+   "by": "earthisthering",
+   "lic": "cc0",
+   "url": "https://www.flickr.com/photos/55958070@N08/5362387448",
+   "ic": [
+    "🎓 → 🏛️",
+    "📋📏 → 🔒🌱",
+    "🎨 > 📋 · 🧠⬆️"
+   ]
+  },
+  "pm39": {
+   "img": "lab/img/pm39.jpg",
+   "by": "Johan Larsson",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/38305415@N00/4859806074",
+   "ic": [
+    "📱 = 🧩🗓️",
+    "⚠️📱📱",
+    "📜 → 🩹 · 💗"
+   ]
+  },
+  "pm40": {
+   "img": "lab/img/pm40.jpg",
+   "by": "docoverachiever",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/90692748@N04/49342247157",
+   "ic": [
+    "🌡️🌍 = 🆕❗",
+    "🌪️ → 🌳🧑",
+    "⏰🚨 → ⛔🔙"
+   ]
+  },
+  "pm41": {
+   "img": "lab/img/pm41.jpg",
+   "by": "Auckland Museum Collections",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/182826961@N04/51360307143",
+   "ic": [
+    "⚖️ = 🏛️",
+    "📊↕️ → 🚪🔒",
+    "🏛️📜 → 🗝️⚖️"
+   ]
+  },
+  "pm42": {
+   "img": "lab/img/pm42.jpg",
+   "by": "ahisgett",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/37804979@N00/5676385269",
+   "ic": [
+    "🐰 ⬅️ 🏭",
+    "🔬💰 · 💗 ❗",
+    "🌿🐰 > 🧪"
+   ]
+  },
+  "pm43": {
+   "img": "lab/img/pm43.jpg",
+   "by": "chas679",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/128863823@N04/23437392492",
+   "ic": [
+    "📱💻 → 🏙️🔄",
+    "⏩ ≠ ✅",
+    "🧭 → ⬆️👍 · ⬇️⚠️"
+   ]
+  },
+  "pm44": {
+   "img": "lab/img/pm44.jpg",
+   "by": "Celso Flores",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/17509603@N00/4067310548",
+   "ic": [
+    "🗽 = 🏛️🧩",
+    "🗽🗽 → 👥🚫",
+    "⚖️ 🧍 + 👥"
+   ]
+  },
+  "pm45": {
+   "img": "lab/img/pm45.jpg",
+   "by": "seanmichaelragan",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/41031639@N08/5224386526",
+   "ic": [
+    "🏥 ↔️ 💰🌆",
+    "🦠 → 💸⬆️",
+    "🚪 · 💉 · 🛡️👵"
+   ]
+  },
+  "pm46": {
+   "img": "lab/img/pm46.jpg",
+   "by": "Muffet",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/53133240@N00/2313727442",
+   "ic": [
+    "🏁 → 🏆",
+    "🥊🥊 → 🤝❌ · 😟",
+    "🌱 > 📉⚖️"
+   ]
+  },
+  "pm47": {
+   "img": "lab/img/pm47.jpg",
+   "by": "Horia Varlan",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/10361931@N06/4270078348",
+   "ic": [
+    "🌐 → 🔗🔗",
+    "🎁 · ↕️💸",
+    "🤝🌍 → ⚖️🌱"
+   ]
+  },
+  "pm48": {
+   "img": "lab/img/pm48.jpg",
+   "by": "vicki moore",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/23564334@N06/3004369848",
+   "ic": [
+    "🌍🧩❓",
+    "🧍 → 🏘️🌊",
+    "🫶 → 💪👥 · 🌱"
+   ]
+  },
+  "pm49": {
+   "img": "lab/img/pm49.jpg",
+   "by": "beltz6",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/23089307@N02/43099391321",
+   "ic": [
+    "🏁 🎓 → 📈 · 🌱",
+    "⏳🎁 > ⚠️",
+    "🔄🎓 = 👍 + ❗"
+   ]
+  },
+  "pm50": {
+   "img": "lab/img/pm50.jpg",
+   "by": "colgregg",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/27538469@N06/24149956184",
+   "ic": [
+    "🏁 🌳 = ❗❗",
+    "📜 → 🩹 · 💧",
+    "⏰ → 🛡️👶"
+   ]
+  },
+  "pm51": {
+   "img": "lab/img/pm51.jpg",
+   "by": "uwnews",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/63901270@N06/5951248875",
+   "ic": [
+    "📝 🤖 → 🎁 · ⚠️",
+    "📜 → 🚫😈 · 💡✅",
+    "⚖️ = ✅ · ♻️"
+   ]
+  },
+  "pm52": {
+   "img": "lab/img/pm52.jpg",
+   "by": "Summer Skyes 11",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/76413301@N05/6981290631",
+   "ic": [
+    "🏁 📱🔓 → 🧒💔",
+    "📏 → 😌 · 👍",
+    "🛡️ + 🚪 = ⚖️"
+   ]
+  },
+  "pm53": {
+   "img": "lab/img/pm53.jpg",
+   "by": "agilemktg1",
+   "lic": "pdm",
+   "url": "https://www.flickr.com/photos/68716695@N06/29095573343",
+   "ic": [
+    "🧩 → ⚖️❗",
+    "🤲 → 💪 · 🫂",
+    "🚧❌ = ✅❗"
+   ]
+  },
+  "pm54": {
+   "img": "lab/img/pm54.jpg",
+   "by": "markhillary",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/56087830@N00/5866495520",
+   "ic": [
+    "🏁 🔬 ≠ 😢",
+    "💡 → 🔬 + 💗",
+    "🐶💗 = 🧠 · ⚖️"
+   ]
+  },
+  "pm55": {
+   "img": "lab/img/pm55.jpg",
+   "by": "floeschie",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/21551833@N00/4345518893",
+   "ic": [
+    "🗣️ → 🏛️✅",
+    "📏🆗 · 📏📏 → 🧍❌",
+    "🛡️🗣️ · 🩹"
+   ]
+  },
+  "pm56": {
+   "img": "lab/img/pm56.jpg",
+   "by": "jdlasica",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/36521958135@N01/5061267274",
+   "ic": [
+    "⚖️ 🩺 → 🎁🎁",
+    "💸⬇️ · 🏥⬆️",
+    "💰 → 💉 · 🚪"
+   ]
+  },
+  "pm57": {
+   "img": "lab/img/pm57.jpg",
+   "by": "daveynin",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/44124370018@N01/3894696468",
+   "ic": [
+    "🏆 → 🏅 · 💪",
+    "😰⬆️ → 😞",
+    "⚖️ 🌱 > 🏆"
+   ]
+  },
+  "pm58": {
+   "img": "lab/img/pm58.jpg",
+   "by": "Ryan Wick",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/22410151@N05/3461850112",
+   "ic": [
+    "🔭 → 💡🌍",
+    "🎁 → 💰✅",
+    "🔬 → ⏩ · 📚 · 🫶"
+   ]
+  },
+  "pm59": {
+   "img": "lab/img/pm59.jpg",
+   "by": "zeevveez",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/29001414@N00/6026052034",
+   "ic": [
+    "🌍🤝 → 💪 · 💡",
+    "🧍🏝️ → ⚠️⬆️",
+    "🔗🔗 → 🕊️ · ⏳"
+   ]
+  },
+  "pm60": {
+   "img": "lab/img/pm60.jpg",
+   "by": "bvi4092",
+   "lic": "by",
+   "url": "https://www.flickr.com/photos/13445173@N06/12693468835",
+   "ic": [
+    "🏁 → 🎁 ≠ ⏱️",
+    "🔭⏳ · 👥❗",
+    "⚖️🧍👥 → ✅✅✅"
+   ]
+  }
+ }
+}
