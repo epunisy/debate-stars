@@ -20,6 +20,7 @@ const TYPE = { intro: "Introduction", body: "Body", conclusion: "Conclusion" };
 const TYPE_KO = { intro: "서론", body: "본론", conclusion: "결론" };
 const CONNECTORS = ["As these arguments show", "In light of these arguments", "All things considered", "Taken together", "To summarize", "In conclusion", "In essence", "On balance", "For instance", "For example", "Consequently", "Accordingly", "Nevertheless", "Ultimately", "Therefore", "However", "Overall", "Although", "Despite", "While", "Hence", "Thus", "Yet"];
 const SRS = [1, 3, 7, 14, 30];
+const SPK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg>';
 
 /* ---------- 콘텐츠 ---------- */
 let SL = {}, P = null, V = null, BY = {}, WP = {}, GOF = {}, loading = null;
@@ -303,7 +304,7 @@ function slideHTML(it) {
     <div class="lb-sl-nav">
       <button type="button" class="lb-round" data-act="sl" data-d="-1" aria-label="이전" ${i ? "" : "disabled"}>←</button>
       <button type="button" class="lb-pill" data-act="slko" aria-pressed="${!!ps.slko}">한글</button>
-      ${shown ? `<button type="button" class="lb-pill" data-act="slsay">🔊</button>` : `<button type="button" class="lb-pill lb-primary-pill" data-act="slrev">영어 보기</button>`}
+      ${shown ? `<button type="button" class="lb-pill" data-act="slsay">${SPK}</button>` : `<button type="button" class="lb-pill lb-primary-pill" data-act="slrev">영어 보기</button>`}
       <button type="button" class="lb-round primary" data-act="sl" data-d="1" aria-label="다음">→</button>
     </div>
   </div>`;
@@ -334,7 +335,7 @@ function vGroup() {
   return `${top("고급 어휘")}<div class="lb-ghead"><span class="lb-gbase">${esc(g.base)}</span><span class="lb-gko">${esc(g.ko)}</span><button type="button" class="lb-btn primary" data-act="quiz" data-src="g:${g.id}">퀴즈</button></div>
   ${g.words.map(id => { const w = word(id), o = st.w[id] || {}, open = ps.open === id, ex = open && exampleFor(id);
     return `<div class="lb-wcard${open ? " open" : ""}"><div class="lb-whead"><button type="button" class="lb-wname" data-act="wopen" data-w="${esc(id)}" aria-expanded="${open}"><b lang="en">${esc(id)}</b><span>${esc(w.ko)}</span></button>
-      <button type="button" class="lb-ic" data-act="say" data-t="${esc(id)}" aria-label="발음">🔊</button><button type="button" class="lb-ic${o.fav ? " on" : ""}" data-act="fav" data-w="${esc(id)}" aria-label="즐겨찾기">${o.fav ? "★" : "☆"}</button></div>
+      <button type="button" class="lb-ic" data-act="say" data-t="${esc(id)}" aria-label="발음">${SPK}</button><button type="button" class="lb-ic${o.fav ? " on" : ""}" data-act="fav" data-w="${esc(id)}" aria-label="즐겨찾기">${o.fav ? "★" : "☆"}</button></div>
       <p class="lb-wnu">${esc(w.nu)}</p>
       ${open ? `<div class="lb-wmore">${(w.col || []).length ? `<p class="lb-col" lang="en">${w.col.map(esc).join(" · ")}</p>` : ""}${ex ? `<p lang="en">${exHTML(ex.en)}</p><p class="lb-ko">${esc(ex.ko)}</p>` : ""}</div>` : ""}</div>`; }).join("")}`;
 }
@@ -388,7 +389,7 @@ function openSheet(id) {
   closeSheet(); const w = word(id), o = st.w[id] || {}, ex = exampleFor(id), gs = GOF[id] || [];
   const el = document.createElement("div"); el.className = "lb-sheet"; el.id = "lbSheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
   el.innerHTML = `<div class="lb-sbox">
-    <div class="lb-shead"><b lang="en">${esc(id)}</b><button type="button" class="lb-ic" data-act="say" data-t="${esc(id)}" aria-label="발음">🔊</button><span class="lb-sp"></span><button type="button" class="lb-ic${o.fav ? " on" : ""}" data-act="fav" data-w="${esc(id)}" aria-label="즐겨찾기">${o.fav ? "★" : "☆"}</button><button type="button" class="lb-ic" data-act="sclose" aria-label="닫기">✕</button></div>
+    <div class="lb-shead"><b lang="en">${esc(id)}</b><button type="button" class="lb-ic" data-act="say" data-t="${esc(id)}" aria-label="발음">${SPK}</button><span class="lb-sp"></span><button type="button" class="lb-ic${o.fav ? " on" : ""}" data-act="fav" data-w="${esc(id)}" aria-label="즐겨찾기">${o.fav ? "★" : "☆"}</button><button type="button" class="lb-ic" data-act="sclose" aria-label="닫기">✕</button></div>
     <p class="lb-sko">${esc(w.ko)}${gs.length ? ` <span class="lb-up">${gs.map(g => esc(g.base)).join(" · ")} → ${esc(id)}</span>` : ""}</p>
     <p class="lb-wnu">${esc(w.nu)}</p>
     ${(w.col || []).length ? `<p class="lb-col" lang="en">${w.col.map(esc).join(" · ")}</p>` : ""}

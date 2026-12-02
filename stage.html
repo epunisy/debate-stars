@@ -181,6 +181,7 @@ body.embedded .wrap.live .lower{display:none}
   <div class="bar"><div id="bar"></div></div>
   <div class="controls">
     <button class="btn primary" id="play">일시정지</button>
+    <button class="btn" id="muteBtn" aria-pressed="true" aria-label="소리 켜짐"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:3px"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg>소리</button>
     <button class="btn" id="skip" hidden>다음 줄 ▶</button>
     <button class="btn" id="hear" hidden>예시 듣기</button>
     <button class="btn" id="koBtn" aria-pressed="true">한글 자막</button>
@@ -451,7 +452,8 @@ const audioFmt={}; /* 4:4 녹음이 아직 없는 주제는 3:3 대본·녹음�
 const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
 function getData(tid,fmt){const k=tid+"/"+fmt; return dataCache[k]||(dataCache[k]=getJSON(`stage/${k}.json`).then(d=>{audioFmt[k]=fmt;return d},e=>{ if(fmt!=="team44") throw e;
   return getJSON(`stage/${tid}/team.json`).then(d=>{ audioFmt[k]="team"; const who={OR:"sophia",PR:"ethan"}; return {...d,fmt:"team44",seats:SEATS.team44,segs:d.segs.map(s=>who[s.key]?{...s,who:who[s.key]}:s)}; }); }))}
-function playerFor(id,tid,fmt){const k=`stage/${tid}/${audioFmt[tid+"/"+fmt]||fmt}.${accOf(id)}.${CAST[id].g}.mp3`; if(!players[k]){const a=new Audio(k);a.preload="auto";players[k]=a;} return players[k]}
+let MUTE=false; /* 음소거: 목소리·박수·의사봉 모두 */
+function playerFor(id,tid,fmt){const k=`stage/${tid}/${audioFmt[tid+"/"+fmt]||fmt}.${accOf(id)}.${CAST[id].g}.mp3`; if(!players[k]){const a=new Audio(k);a.preload="auto";a.muted=MUTE;players[k]=a;} return players[k]}
 function segTime(d,si,id){return d.timing[`${accOf(id)}.${CAST[id].g}`][si]}
 function seekPlay(a,t){return new Promise(res=>{const go=()=>{a.currentTime=t;const p=a.play();if(p)p.catch(()=>{setStatus("재생 버튼을 눌러 주세요");setPlay(false)});res()};
   if(a.readyState>=1)go();else a.addEventListener('loadedmetadata',go,{once:true})})}
@@ -555,13 +557,13 @@ function renderApplause(dur){
 const clapBufs={};
 function loadClaps(){ const a=ac(); if(!a) return; ["applause-short","applause-end"].forEach(n=>{ if(clapBufs[n]) return; clapBufs[n]="loading";
   fetch("sfx/"+n+".mp3").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>a.decodeAudioData(b,ok,no))).then(buf=>clapBufs[n]=buf).catch(()=>{ delete clapBufs[n]; }); }); }
-function applause(dur){
+function applause(dur){ if(MUTE) return;
   const a=ac(); if(!a) return; const rec=clapBufs[dur<3?"applause-short":"applause-end"];
   if(rec && rec!=="loading"){ const src=a.createBufferSource(), g=a.createGain(); src.buffer=rec; g.gain.value=.8; src.connect(g).connect(a.destination); src.start(); return; }
   const p=renderApplause(dur); if(!p) return; /* 녹음을 못 불러왔을 때만 합성 박수 */
   p.then(buf=>{ if(!buf) return; const src=a.createBufferSource(), g=a.createGain(), comp=a.createDynamicsCompressor(); src.buffer=buf; g.gain.value=.9; comp.threshold.value=-10; comp.ratio.value=4; src.connect(g).connect(comp).connect(a.destination); src.start(); /* 소리가 찢어지지 않게 */ }).catch(()=>{});
 }
-function gavel(){ /* 사회자 의사봉 두 번 */
+function gavel(){ if(MUTE) return; /* 사회자 의사봉 두 번 */
   const a=ac(); if(!a) return; [0,.28].forEach(dt=>{ const t=a.currentTime+.05+dt, o=a.createOscillator(), g=a.createGain();
     o.type="sine"; o.frequency.setValueAtTime(240,t); o.frequency.exponentialRampToValueAtTime(110,t+.12);
     g.gain.setValueAtTime(.7,t); g.gain.exponentialRampToValueAtTime(.001,t+.18); o.connect(g).connect(a.destination); o.start(t); o.stop(t+.2);
@@ -573,7 +575,7 @@ async function startDebate(){
   const id=++run, tid=cfg.topic, fmt=cfg.fmt;
   ac(); // 효과음 잠금 풀기 (버튼을 누른 순간에)
   loadClaps();
-  castIds().forEach(k=>{const a=playerFor(k,tid,fmt);a.muted=true;const p=a.play();if(p)p.then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false})}); // 휴대폰 소리 잠금 풀기
+  castIds().forEach(k=>{const a=playerFor(k,tid,fmt);a.muted=true;const p=a.play();if(p)p.then(()=>{a.pause();a.muted=MUTE}).catch(()=>{a.muted=MUTE})}); // 휴대폰 소리 잠금 풀기
   setStatus("불러오는 중…");
   try{ data=await getData(tid,fmt); }catch(e){ setStatus("무대 대본을 불러오지 못했어요"); return; }
   if(id!==run) return;
@@ -645,6 +647,7 @@ sub.addEventListener('click',()=>setSubDark(!sub.classList.contains('dark')));
 /* 자막 색 기본값은 검정 (흰색을 골라 둔 경우만 흰색) */
 let subPref=null; try{ subPref=localStorage.getItem('dstage_subdark'); }catch(e){}
 setSubDark(subPref!=='0');
+$('muteBtn').onclick=()=>{ MUTE=!MUTE; Object.values(players).forEach(a=>a.muted=MUTE); const b=$('muteBtn'); b.setAttribute('aria-pressed',!MUTE); b.setAttribute('aria-label',MUTE?'음소거':'소리 켜짐'); b.innerHTML=MUTE?'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:3px"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 10l4 4M20 10l-4 4"/></svg>음소거':'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:3px"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg>소리'; };
 $('koBtn').onclick=()=>{const on=sub.classList.toggle('noko');$('koBtn').setAttribute('aria-pressed',!on)};
 $('reset').onclick=()=>{run++;if(cur)cur.pause();curOn=false;setPlay(true);lowerOff();sub.classList.remove('on');card("","","",false);$('clock').hidden=true;$('setup').hidden=false;setLive(false);preview();setStatus("")};
 

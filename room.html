@@ -352,10 +352,10 @@ html.embed input.code{font-size:20px;min-height:36px}
     </div></div></div>
     <div id="vAlert"></div>
     <div class="actions" id="vActions"></div>
-    <div class="card"><h2 class="subsh">자막 <span class="small muted" id="vSubsHint"></span><button type="button" class="inv" id="bVoiceMe" aria-pressed="true">🔊 목소리 켜짐</button></h2><div class="subs" id="vSubs" aria-live="polite"></div></div>
+    <div class="card"><h2 class="subsh">자막 <span class="small muted" id="vSubsHint"></span><button type="button" class="inv" id="bVoiceMe" aria-pressed="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:3px"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg>목소리 켜짐</button></h2><div class="subs" id="vSubs" aria-live="polite"></div></div>
     <div class="card" id="vHost" hidden><div class="hostbar"><span class="lab">방장</span>
       <button class="btn" id="hPause">일시정지</button><button class="btn" id="hPlus">+30초</button><button class="btn" id="hNext">다음 순서로</button><button class="btn" id="hStop">토론 끝내기</button></div></div>
-    <div class="row" style="justify-content:space-between"><span class="small muted" id="vOnline"></span><button class="btn" id="bSound" hidden>🔊 소리 켜기</button></div>
+    <div class="row" style="justify-content:space-between"><span class="small muted" id="vOnline"></span><button class="btn" id="bSound" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:3px"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg>소리 켜기</button></div>
   </section>
 
   <section id="vResult" hidden>
@@ -1202,7 +1202,7 @@ function renderLive() {
   box.innerHTML = html || '<span class="muted small">발언이 자막으로 여기에 나와요.</span>';
   if (atEnd) box.scrollTop = box.scrollHeight;
   $("vSubsHint").textContent = "";
-  $("bVoiceMe").setAttribute("aria-pressed", myVoice ? "true" : "false"); $("bVoiceMe").textContent = myVoice ? "🔊 목소리 켜짐" : "🔇 자막만";
+  $("bVoiceMe").setAttribute("aria-pressed", myVoice ? "true" : "false"); $("bVoiceMe").innerHTML = myVoice ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:3px"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg>목소리 켜짐' : '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:3px"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 10l4 4M20 10l-4 4"/></svg>자막만';
 
   // 방장 도구
   $("vHost").hidden = !isHost();

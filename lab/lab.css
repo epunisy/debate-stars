@@ -388,3 +388,4 @@ b.lv:not([data-act]){cursor:default}
 .lb-sl-ic{font-size:clamp(34px,10vw,48px);line-height:1.25;text-align:center;letter-spacing:.04em;padding:4px 0;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",var(--body)}
 .lb-slide .lb-sl-role{margin-top:0}
 .lb-slide .lb-pill[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--surface)!important}
+.lb-ic svg,.lb-pill svg{display:block}
