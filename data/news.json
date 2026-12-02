@@ -1,11 +1,11 @@
 {
- "updated": "2026-10-31",
+ "updated": "2026-12-03",
  "items": [
   {
    "d": "2026-11-12",
-   "tag": "예정",
-   "t": "World Scholar's Cup 챔피언스 대회(ToC), 예일대에서 11월 12~18일",
-   "s": "2026년 글로벌 라운드에서 자격을 얻은 팀이 미국 예일대에 모입니다. 팀원 3명 모두 2026년 글로벌 라운드 자격자여야 해요.",
+   "tag": "해외",
+   "t": "World Scholar's Cup 챔피언스 대회(ToC), 예일대에서 11월 12~18일 열려",
+   "s": "2026년 글로벌 라운드에서 자격을 얻은 전 세계 팀들이 미국 예일대에 모여 겨뤘어요. 결과는 공식 사이트에서 확인할 수 있어요.",
    "src": "Scholar's Cup 공식",
    "u": "https://www.scholarscup.org/toc/"
   },
@@ -64,6 +64,22 @@
    "s": "매년 2월 미국 하버드대에서 열리는 고등학생 중심 대회예요. 결과는 대회 공식 집계 사이트(Tabroom)에서 확인할 수 있어요.",
    "src": "Harvard Debate Council",
    "u": "https://harvarddebate.org/"
+  },
+  {
+   "d": "2027-02-13",
+   "tag": "예정",
+   "t": "하버드 내셔널 스피치·토론 대회, 2027년 2월 13~15일",
+   "s": "매년 2월 미국 케임브리지에서 열리는 대표적인 고등학생 토론 대회예요. 2027년 대회 참가 신청이 열려 있어요.",
+   "src": "Harvard Debate Council",
+   "u": "https://www.harvarddebate.org/"
+  },
+  {
+   "d": "2027-07-01",
+   "tag": "예정",
+   "t": "세계학교토론대회(WSDC) 2027, 불가리아 소피아에서 7월 개최",
+   "s": "2026년 케냐 나이로비에 이어 2027년 대회는 불가리아 소피아에서 열려요. 정확한 날짜는 아직 발표되지 않았어요.",
+   "src": "Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/World_Schools_Debating_Championships"
   }
  ]
 }
