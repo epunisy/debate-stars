@@ -1,6 +1,6 @@
 /* Debate Stars — Language Lab (간결판)
    홈: 오늘의 문단 · 문단 암기 · 고급 어휘
-   문단: 듣기(읽기+듣기+따라 녹음) · 빈칸 · 순서 · 암송
+   문단: 한 화면(읽기+듣기+따라 녹음+빈칸) + 슬라이드(역할·한글·어휘 단서로 순서대로 떠올리기)
    어휘: 기본 어휘 그룹 → 단어 카드 + 문맥 퀴즈
    콘텐츠: data/lab/paragraphs.json, data/lab/vocab.json / 기록: localStorage "dbs_lab" + 로그인 시 users/{uid}/lab */
 (function () {
@@ -18,7 +18,6 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
 const TYPE = { intro: "Introduction", body: "Body", conclusion: "Conclusion" };
 const TYPE_KO = { intro: "서론", body: "본론", conclusion: "결론" };
-const MODES = [["listen", "듣기"], ["blank", "빈칸"], ["recon", "순서"], ["recite", "암송"]];
 const CONNECTORS = ["As these arguments show", "In light of these arguments", "All things considered", "Taken together", "To summarize", "In conclusion", "In essence", "On balance", "For instance", "For example", "Consequently", "Accordingly", "Nevertheless", "Ultimately", "Therefore", "However", "Overall", "Although", "Despite", "While", "Hence", "Thus", "Yet"];
 const SRS = [1, 3, 7, 14, 30];
 
@@ -150,59 +149,14 @@ async function startRec() {
   } catch (e) { toast("마이크 권한을 허용해 주세요."); return false; }
 }
 function stopRec() { if (!rec) return Promise.resolve(null); const r = rec; rec = null; if (r.mr.state !== "inactive") r.mr.stop(); return r.p; }
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let recog = null, recogOn = false;
-function startRecog(onText) {
-  if (!SR) { toast("이 기기에서는 음성 인식을 지원하지 않아요. 직접 입력해 주세요."); return false; }
-  let fin = "";
-  const r = new SR(); r.lang = "en-US"; r.continuous = true; r.interimResults = true;
-  r.onresult = e => { let mid = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t.trim() + " "; else mid += t; } onText(fin + mid); };
-  r.onend = () => { if (recogOn && recog === r) { try { r.start(); } catch (e) {} } };
-  r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { stopRecog(); toast("마이크 권한을 허용해 주세요."); } };
-  hushOthers(); if (synth) synth.cancel();
-  recogOn = true; recog = r; try { r.start(); } catch (e) {}
-  return true;
-}
-function stopRecog() {
-  recogOn = false; if (recog) { try { recog.stop(); } catch (e) {} } recog = null;
-  const b = document.querySelector('[data-act="rcmic"]'); if (b) { b.classList.remove("on"); b.textContent = "● 말하기"; }
-}
 let run = 0;
-function stopAll() { run++; if (synth) synth.cancel(); stopRec(); stopRecog(); if (myAudio) myAudio.pause(); }
-
-/* ---------- 채점 ---------- */
-const toks = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9'\s-]/g, " ").replace(/-/g, " ").split(/\s+/).filter(Boolean);
-const eqW = (x, y) => x === y || (x.length > 4 && y.length > 4 && x.slice(0, 5) === y.slice(0, 5) && Math.abs(x.length - y.length) <= 3);
-function lcs(a, b) {
-  const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
-  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = eqW(a[i], b[j]) ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
-  const hit = new Array(n).fill(false), pos = []; let i = 0, j = 0;
-  while (i < n && j < m) { if (eqW(a[i], b[j])) { hit[i] = true; pos.push(j); i++; j++; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++; }
-  return { hit, pos, len: d[0][0] };
-}
-function usesWord(text, id, surfs) {
-  const T = toks(text), t = " " + T.join(" ") + " ";
-  if (id.includes(" ")) return t.includes(" " + id + " ");
-  for (const s of surfs || []) if (t.includes(" " + toks(s).join(" ") + " ")) return true;
-  const root = id.length > 5 ? id.slice(0, -2) : id.replace(/e$/, "");
-  return T.some(w => w.startsWith(root));
-}
-function reciteScore(it, text) {
-  const T = toks(text), O = toks(it.sents.map(s => s.plain).join(" "));
-  const recall = O.length ? lcs(O, T).len / O.length : 0;
-  const vocab = it.vocab.map(id => ({ id, ok: usesWord(text, id, it.surf[id]) }));
-  const vr = vocab.filter(v => v.ok).length / Math.max(1, vocab.length);
-  const sents = it.sents.map(s => { const a = toks(s.plain), r = lcs(a, T); return { rec: a.length ? r.len / a.length : 0, hit: r.hit, pos: r.pos.length ? r.pos[r.pos.length >> 1] : -1 }; });
-  const placed = sents.filter(s => s.rec >= 0.3); let ok = 0; for (let k = 1; k < placed.length; k++) if (placed[k].pos > placed[k - 1].pos) ok++;
-  const order = placed.length > 1 ? ok / (placed.length - 1) : placed.length ? 1 : 0;
-  return { recall: Math.round(recall * 100), vocab, sents, order: Math.round(order * 100), total: Math.round((0.5 * recall + 0.3 * vr + 0.2 * order) * 100) };
-}
+function stopAll() { run++; if (synth) synth.cancel(); stopRec(); if (myAudio) myAudio.pause(); }
 
 /* ---------- 화면 이동 (안드로이드 뒤로가기 지원) ---------- */
 let route = { v: "home" }, depth = 0, ps = {};
 const visible = () => { const b = BOX(); return b && !b.hidden; };
 function nav(r, opt = {}) {
-  stopAll(); closeSheet();
+  stopAll(); closeSheet(); closeSlides();
   if (r.v === "phrases") { route = r; if (window.labSetView) window.labSetView("phrases"); try { history.pushState({ lab: r }, ""); depth++; } catch (e) {} return; }
   if (route.v === "phrases" && window.labSetView) window.labSetView("lab");
   route = r;
@@ -213,7 +167,7 @@ function back() { if (depth > 0) history.back(); else nav(parentOf(route), { rep
 addEventListener("popstate", e => {
   if (depth > 0) depth--;
   if (typeof tab !== "undefined" && tab !== "phrases") return;
-  stopAll(); closeSheet();
+  stopAll(); closeSheet(); closeSlides();
   const r = (e.state && e.state.lab) || { v: "home" };
   if (r.v === "phrases") { route = r; if (window.labSetView) window.labSetView("phrases"); return; }
   if (route.v === "phrases" && window.labSetView) window.labSetView("lab");
@@ -269,110 +223,101 @@ function vParas() {
 }
 function vPara() {
   const it = BY[route.id]; if (!it) { route = { v: "paras" }; return vParas(); }
-  const mode = route.mode || "listen", i = P.items.indexOf(it), prev = P.items[i - 1], next = P.items[i + 1];
-  const tabs = MODES.map(([k, l]) => `<button type="button" role="tab" data-act="mode" data-mode="${k}" aria-selected="${k === mode}">${l}</button>`).join("");
+  const i = P.items.indexOf(it), prev = P.items[i - 1], next = P.items[i + 1];
   return `${top(TYPE[it.type])}
   <div class="lb-phead"><span class="lb-pnum">#${pad(it.n)}</span><div><h2 class="lb-h2">${esc(it.topic)}</h2><p class="lb-muted">${esc(it.topicKo)} · ${P.roles[it.type].join(" → ")}</p></div></div>
-  <div class="lb-modes" role="tablist">${tabs}</div>
-  <div id="lbMode">${modeHTML(it, mode)}</div>
+  <button type="button" class="lb-slidebtn" data-act="slides"><b>슬라이드로 떠올리기</b><span>역할 · 한글 · 핵심 어휘만 보고 순서대로 말해 보기</span></button>
+  <div id="lbMode">${mPara(it)}</div>
   <div class="lb-pfoot">
     <button type="button" class="lb-btn" data-act="para" data-id="${prev ? prev.id : ""}" ${prev ? "" : "disabled"} aria-label="이전 문단">←</button>
     ${route.daily && !st.daily[route.daily] ? `<button type="button" class="lb-btn primary lb-mem" data-act="daydone">오늘 학습 완료</button>` : `<button type="button" class="lb-btn lb-mem" data-act="mem" aria-pressed="${isMem(it.id)}">${isMem(it.id) ? "✓ 암기 완료" : "암기 완료"}</button>`}
     <button type="button" class="lb-btn" data-act="para" data-id="${next ? next.id : ""}" ${next ? "" : "disabled"} aria-label="다음 문단">→</button>
   </div>`;
 }
-const modeHTML = (it, m) => m === "blank" ? mBlank(it) : m === "recon" ? mRecon(it) : m === "recite" ? mRecite(it) : mListen(it);
-function rerenderMode() { const el = document.getElementById("lbMode"); if (el) el.innerHTML = modeHTML(BY[route.id], route.mode || "listen"); }
+function rerenderMode() { const el = document.getElementById("lbMode"); if (el) el.innerHTML = mPara(BY[route.id]); }
 
-/* 듣기: 읽기 + 듣기 + 따라 녹음 */
-function mListen(it) {
-  const ko = pref("ko", "1") === "1", si = ps.si ?? -1, mine = ps.recs && ps.recs[si];
+/* 문단 한 화면: 읽기 + 듣기(일시정지·이어 듣기) + 따라 녹음 + 빈칸 */
+function mPara(it) {
+  const ko = pref("ko", "1") === "1", si = ps.si ?? -1, mine = ps.recs && ps.recs[si], bl = !!ps.blank, res = ps.bres; let k = 0;
+  const playing = !!ps.playing, paused = !playing && (ps.lpos || 0) > 0;
+  const sent = s => !bl ? sentHTML(s) : s.toks.map(t => {
+    if (!t.id) return esc(t.t);
+    const n = k++, r = res && res[n];
+    return `<span class="lb-bw"><input class="lb-in${r ? (r.ok ? " ok" : " no") : ""}" data-k="${n}" style="width:${t.w.length + 2}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빈칸 ${n + 1}" placeholder="${esc(t.w[0])}…" value="${esc(r ? r.val : (ps.bval || {})[n] || "")}" ${res ? "readonly" : ""}>${r && !r.ok ? `<small class="lb-ans">${esc(t.w)}</small>` : ""}</span>`;
+  }).join("");
+  const sc = res ? Math.round(res.filter(r => r.ok).length / res.length * 100) : 0;
+  const cur = playing || paused ? ps.lpos : -1;
   return `<div class="lb-player">
-    <button type="button" class="lb-round primary" data-act="lplay" aria-label="전체 듣기">▶</button>
+    <button type="button" class="lb-round primary" data-act="lplay" aria-label="${playing ? "일시정지" : paused ? "이어 듣기" : "전체 듣기"}">${playing ? "❚❚" : "▶"}</button>
+    ${playing || paused ? `<button type="button" class="lb-round" data-act="lstop" aria-label="처음으로">■</button>` : ""}
     <button type="button" class="lb-val" data-act="rate" aria-label="속도">${pref("rate", "1.0")}×</button>
     <button type="button" class="lb-tg" data-act="ko" aria-pressed="${ko}">한글</button>
+    <button type="button" class="lb-tg" data-act="blank" aria-pressed="${bl}">빈칸</button>
     <span class="lb-sp"></span>
     <button type="button" class="lb-round lb-rec" data-act="srec" aria-label="따라 말하며 녹음" ${si < 0 ? "disabled" : ""}>●</button>
-    <button type="button" class="lb-pill" data-act="smine" ${mine ? "" : "disabled"}>내 녹음</button>
+    <button type="button" class="lb-round" data-act="smine" aria-label="내 녹음 듣기" title="내 녹음 듣기" ${mine ? "" : "disabled"}>▷</button>
   </div>
-  <p class="lb-hint">문장을 누르면 그 문장을 듣고, ●로 따라 말하며 녹음해요. 굵은 단어를 누르면 뜻이 나와요.</p>
-  <div class="lb-para">${it.sents.map((s, i) => `<div class="lb-s lb-tap${i === si ? " sel" : ""}" data-act="lsent" data-i="${i}" role="button" tabindex="0">${roleTag(s.role)}<p class="lb-en" lang="en">${sentHTML(s)}</p>${ko ? `<p class="lb-ko">${esc(s.ko)}</p>` : ""}</div>`).join("")}</div>`;
+  <p class="lb-hint">${paused ? `${cur + 1}번째 문장에서 멈췄어요. ▶를 누르면 이어서 들어요.` : bl ? "굵은 고급 어휘 자리를 채워 보세요. 첫 글자가 힌트예요." : "문장을 누르면 그 문장만 들어요. ●로 따라 말하며 녹음하고 ▷로 내 녹음을 들어요. 굵은 단어를 누르면 뜻이 나와요."}</p>
+  <div class="lb-para${bl ? " lb-gapped" : ""}">${it.sents.map((s, i) => `<div class="lb-s lb-tap${i === cur ? " now" : i === si ? " sel" : ""}" data-act="lsent" data-i="${i}" role="button" tabindex="0">${roleTag(s.role)}<p class="lb-en${bl ? " lb-blank" : ""}" lang="en">${sent(s)}</p>${ko ? `<p class="lb-ko">${esc(s.ko)}</p>` : ""}</div>`).join("")}</div>
+  ${bl ? `<div class="lb-actions">${res ? `<span class="lb-score">${sc}%</span><button type="button" class="lb-btn" data-act="bretry">다시</button>` : `<button type="button" class="lb-btn primary" data-act="bcheck">확인</button>`}</div>` : ""}`;
 }
-async function listenAll(it) {
-  stopAll(); const id = run, btn = document.querySelector('[data-act="lplay"]');
-  if (btn) btn.textContent = "❚❚";
-  const els = [...document.querySelectorAll("#lbMode .lb-s")];
-  for (let i = 0; i < it.sents.length; i++) {
+async function listenAll(it, from) {
+  stopAll(); const id = run; ps.playing = true; ps.si = -1; ps.lpos = from; rerenderMode();
+  for (let i = from; i < it.sents.length; i++) {
     if (id !== run) return;
-    els.forEach((e, j) => e.classList.toggle("now", j === i));
+    ps.lpos = i;
+    document.querySelectorAll("#lbMode .lb-s").forEach((e, j) => e.classList.toggle("now", j === i));
     await speak(it.sents[i].plain);
   }
   if (id !== run) return;
-  els.forEach(e => e.classList.remove("now")); if (btn) btn.textContent = "▶";
+  ps.playing = false; ps.lpos = 0; rerenderMode();
   markMode(it.id, "listen");
 }
+function pauseListen() { stopAll(); ps.playing = false; rerenderMode(); }
 
-/* 빈칸 */
-function blankSegs(s, lv) {
-  const out = [];
-  s.toks.forEach((t, ti) => {
-    if (t.id) { out.push({ ans: t.w, id: t.id }); return; }
-    let txt = t.t;
-    if (lv === 3 && ti === 0) { const c = CONNECTORS.find(c => txt.startsWith(c)); if (c) { out.push({ ans: c }); txt = txt.slice(c.length); } }
-    if (txt) out.push({ t: txt });
-  });
-  return out;
-}
-function mBlank(it) {
-  const lv = ps.lv || 1, res = ps.bres; let k = 0;
-  const seg = [[1, "첫 글자 힌트"], [2, "힌트 없음"], [3, "연결어까지"]].map(([l, n]) => `<button type="button" data-act="blv" data-l="${l}" aria-pressed="${l === lv}">${n}</button>`).join("");
-  const body = it.sents.map(s => `<p class="lb-en lb-blank" lang="en">${blankSegs(s, lv).map(x => {
-    if (x.t != null) return esc(x.t);
-    const n = k++, r = res && res[n];
-    return `<span class="lb-bw"><input class="lb-in${r ? (r.ok ? " ok" : " no") : ""}" data-k="${n}" style="width:${x.ans.length + 2}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빈칸 ${n + 1}" placeholder="${lv === 1 ? esc(x.ans[0]) + "…" : ""}" value="${esc(r ? r.val : (ps.bval || {})[n] || "")}" ${res ? "readonly" : ""}>${r && !r.ok ? `<small class="lb-ans">${esc(x.ans)}</small>` : ""}</span>`;
-  }).join("")}</p>`).join("");
-  const sc = res ? Math.round(res.filter(r => r.ok).length / res.length * 100) : 0;
-  return `<div class="lb-seg" role="group">${seg}</div><div class="lb-para lb-gapped">${body}</div>
-  <div class="lb-actions">${res ? `<span class="lb-score">${sc}%</span><button type="button" class="lb-btn" data-act="bretry">다시</button>` : `<button type="button" class="lb-btn primary" data-act="bcheck">확인</button>`}</div>`;
-}
 function blankCheck(it) {
-  const lv = ps.lv || 1, ans = []; it.sents.forEach(s => blankSegs(s, lv).forEach(x => { if (x.ans) ans.push(x); }));
-  const nrm = s => s.toLowerCase().replace(/[^a-z-]/g, "");
+  const ans = []; it.sents.forEach(s => s.toks.forEach(t => { if (t.id) ans.push({ ans: t.w, id: t.id }); }));
+  const nrm = x => x.toLowerCase().replace(/[^a-z-]/g, "");
   const vals = [...document.querySelectorAll("#lbMode .lb-in")].map(i => i.value);
   ps.bres = ans.map((x, n) => ({ val: vals[n] || "", ok: nrm(vals[n] || "") === nrm(x.ans), id: x.id }));
   const sc = Math.round(ps.bres.filter(r => r.ok).length / ps.bres.length * 100);
-  markMode(it.id, "blank" + lv, sc);
-  ps.bres.forEach(r => { if (r.id) bumpW(r.id, o => { if (r.ok) o.right = (o.right || 0) + 1; else o.wrong = (o.wrong || 0) + 1; }); });
+  markMode(it.id, "blank1", sc);
+  ps.bres.forEach(r => bumpW(r.id, o => { if (r.ok) o.right = (o.right || 0) + 1; else o.wrong = (o.wrong || 0) + 1; }));
   reviewResult(it.id, sc); rerenderMode();
 }
 
-/* 순서 */
-function mRecon(it) {
-  if (!ps.order) { let o; do { o = shuffle(it.sents.map((_, i) => i)); } while (o.every((x, i) => x === i)); ps.order = o; ps.pick = []; ps.rres = null; }
-  const res = ps.rres, pool = ps.order.filter(i => !ps.pick.includes(i));
-  const card = (i, act, pos) => `<button type="button" class="lb-rcard${res ? (res[pos] ? " ok" : " no") : ""}" data-act="${act}" data-i="${i}" ${res ? "disabled" : ""}>${act === "rout" ? `<span class="lb-rpos">${pos + 1}</span>` : ""}${res ? roleTag(it.sents[i].role) : ""}<span lang="en">${esc(it.sents[i].plain)}</span></button>`;
-  return `<p class="lb-hint">문장을 논리 순서대로 누르세요 · ${P.roles[it.type].join(" → ")}</p>
-  <div class="lb-rans">${ps.pick.map((i, p) => card(i, "rout", p)).join("") || '<p class="lb-empty">여기에 순서대로 쌓여요</p>'}</div>
-  ${pool.length ? `<div class="lb-rpool">${pool.map(i => card(i, "rin", 0)).join("")}</div>` : ""}
-  <div class="lb-actions">${res ? `<span class="lb-score">${res.every(Boolean) ? "완벽해요" : res.filter(Boolean).length + "/" + res.length}</span><button type="button" class="lb-btn" data-act="rreset">다시</button>` : `<button type="button" class="lb-btn primary" data-act="rcheck" ${pool.length ? "disabled" : ""}>확인</button>`}</div>`;
+/* 슬라이드: 한 장에 한 문장. 역할 · 한글 · 핵심 어휘를 보고 영어로 말한 뒤 [영어 보기] */
+function slideHTML(it) {
+  const n = it.sents.length, i = ps.sl || 0;
+  if (i >= n) return `<div class="lb-slide lb-end"><div class="lb-sl-top"><span class="lb-sl-k">#${pad(it.n)} ${esc(it.topic)}</span><button type="button" class="lb-ic" data-act="slclose" aria-label="닫기">✕</button></div><b class="lb-sl-done">끝까지 떠올렸어요!</b><div class="lb-sl-flow">${it.sents.map(s => `<span>${esc(s.role)}</span>`).join("<i>→</i>")}</div><div class="lb-sl-nav"><button type="button" class="lb-btn" data-act="sl" data-d="restart">처음부터</button><button type="button" class="lb-btn primary" data-act="slclose">닫기</button></div></div>`;
+  const s = it.sents[i], shown = ps.rev, vocab = s.toks.filter(t => t.id);
+  return `<div class="lb-slide">
+    <div class="lb-sl-top"><span class="lb-sl-k">#${pad(it.n)} ${esc(it.topic)} · ${i + 1} / ${n}</span><button type="button" class="lb-ic" data-act="slclose" aria-label="닫기">✕</button></div>
+    <div class="lb-sl-dots">${it.sents.map((x, j) => `<i class="${j < i ? "done" : j === i ? "cur" : ""}"></i>`).join("")}</div>
+    <div class="lb-sl-role">${esc(s.role)}<small>${esc((P.roleKo || {})[s.role] || "")}</small></div>
+    <p class="lb-sl-ko">${esc(s.ko)}</p>
+    <div class="lb-sl-words">${vocab.map(t => `<span lang="en">${esc(t.w)}</span>`).join("")}</div>
+    ${shown ? `<p class="lb-sl-en" lang="en">${sentHTML(s)}</p>` : `<p class="lb-sl-hide">영어로 말해 본 뒤 확인하세요</p>`}
+    <div class="lb-sl-nav">
+      <button type="button" class="lb-round" data-act="sl" data-d="-1" aria-label="이전" ${i ? "" : "disabled"}>←</button>
+      ${shown ? `<button type="button" class="lb-pill" data-act="slsay">🔊 다시 듣기</button>` : `<button type="button" class="lb-pill lb-primary-pill" data-act="slrev">영어 보기</button>`}
+      <button type="button" class="lb-round primary" data-act="sl" data-d="1" aria-label="다음">→</button>
+    </div>
+  </div>`;
 }
-
-/* 암송 */
-function mRecite(it) {
-  const r = ps.cres, hint = ps.hint;
-  return `<p class="lb-hint">문단을 보지 않고 외운 대로 말하거나 입력하세요.</p>
-  <div class="lb-tools"><button type="button" class="lb-pill lb-mic${recogOn ? " on" : ""}" data-act="rcmic">${recogOn ? "■ 멈추기" : "● 말하기"}</button><button type="button" class="lb-tg" data-act="hint" aria-pressed="${!!hint}">힌트</button></div>
-  ${hint ? `<ol class="lb-hints">${it.sents.map(s => `<li>${roleTag(s.role)}<span lang="en">${esc(s.plain.split(/\s+/).slice(0, 3).join(" "))} …</span></li>`).join("")}</ol>` : ""}
-  <textarea id="lbRecite" class="lb-ta" rows="5" lang="en" placeholder="Speak or type from memory…" autocapitalize="off" spellcheck="false">${esc(ps.ctext || "")}</textarea>
-  <div class="lb-actions"><button type="button" class="lb-btn primary" data-act="rccheck">채점</button></div>
-  ${r ? `<div class="lb-result">
-    <div class="lb-big-score"><b>${r.total}%</b><span>재현 ${r.recall}% · 어휘 ${r.vocab.filter(v => v.ok).length}/${r.vocab.length} · 순서 ${r.order === 100 ? "정확" : r.order + "%"}</span></div>
-    <div class="lb-chips">${r.vocab.map(v => `<button type="button" class="lb-chip${v.ok ? " ok" : " no"}" data-act="word" data-w="${esc(v.id)}">${esc(v.id)}</button>`).join("")}</div>
-    ${r.sents.some(s => s.rec < 0.85) ? `<ul class="lb-miss">${r.sents.map((s, i) => { if (s.rec >= 0.85) return ""; let k = 0;
-      return `<li><span lang="en">${it.sents[i].plain.split(/\s+/).map(w => { const ok = toks(w).map(() => s.hit[k++]).every(Boolean); return ok ? esc(w) : `<mark>${esc(w)}</mark>`; }).join(" ")}</span></li>`; }).join("")}</ul>` : '<p class="lb-good">거의 그대로 외웠어요!</p>'}
-    <p class="lb-fine">음성 인식은 참고용이에요. 인식되지 않은 단어가 곧 발음이 틀렸다는 뜻은 아니에요.</p>
-  </div>` : ""}`;
+function openSlides() {
+  closeSlides(); ps.sl = 0; ps.rev = false;
+  const el = document.createElement("div"); el.className = "lb-deck"; el.id = "lbDeck"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "슬라이드");
+  el.addEventListener("click", onClick);
+  el._k = e => { if (e.key === "Escape") closeSlides(); else if (e.key === "ArrowRight") act("sl", { d: "1" }); else if (e.key === "ArrowLeft") act("sl", { d: "-1" }); };
+  addEventListener("keydown", el._k);
+  let x0 = null;
+  el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) act("sl", { d: dx < 0 ? "1" : "-1" }); });
+  document.body.appendChild(el); document.body.style.overflow = "hidden"; drawSlide();
 }
+function drawSlide() { const el = document.getElementById("lbDeck"); if (el) el.innerHTML = slideHTML(BY[route.id]); }
+function closeSlides() { const el = document.getElementById("lbDeck"); if (el) { removeEventListener("keydown", el._k); el.remove(); document.body.style.overflow = ""; } }
 
 /* ---------- 어휘 ---------- */
 function vVocab() {
@@ -428,7 +373,7 @@ function vDaily() {
 function vReview() {
   const due = dueParas(), wr = wrongWords(), fav = favWords();
   return `${top("복습")}
-  ${due.length ? `<h3 class="lb-h3">문단</h3><div class="lb-rows">${due.map(it => `<button type="button" class="lb-row" data-act="paramode" data-id="${it.id}" data-mode="recite"><span class="lb-num">${pad(it.n)}</span><span class="lb-rt"><b>${esc(it.topic)}</b><small>암송으로 확인</small></span></button>`).join("")}</div>` : ""}
+  ${due.length ? `<h3 class="lb-h3">문단</h3><div class="lb-rows">${due.map(it => `<button type="button" class="lb-row" data-act="paramode" data-id="${it.id}" data-mode="recite"><span class="lb-num">${pad(it.n)}</span><span class="lb-rt"><b>${esc(it.topic)}</b><small>다시 보기</small></span></button>`).join("")}</div>` : ""}
   ${wr.length ? `<h3 class="lb-h3">틀린 어휘</h3><div class="lb-chips">${wr.map(w => `<button type="button" class="lb-chip no" data-act="word" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div><button type="button" class="lb-btn primary" data-act="quiz" data-src="wrong">퀴즈로 복습</button>` : ""}
   ${fav.length ? `<h3 class="lb-h3">즐겨찾기</h3><div class="lb-chips">${fav.map(w => `<button type="button" class="lb-chip" data-act="word" data-w="${esc(w)}">★ ${esc(w)}</button>`).join("")}</div><button type="button" class="lb-btn" data-act="quiz" data-src="fav">퀴즈</button>` : ""}
   ${!due.length && !wr.length && !fav.length ? '<p class="lb-empty">지금 복습할 것이 없어요.</p>' : ""}`;
@@ -460,47 +405,34 @@ function act(a, ds, el) {
     case "go": return nav({ v: ds.v });
     case "phrases": return nav({ v: "phrases" });
     case "cat": return nav({ v: "paras", cat: ds.cat }, { replace: true, keep: true });
-    case "para": if (!ds.id) return; ps = {}; return nav({ v: "para", id: ds.id, mode: route.v === "para" ? route.mode : "listen" });
-    case "paramode": ps = {}; return nav({ v: "para", id: ds.id, mode: ds.mode });
-    case "mode": stopAll(); ps = {}; return nav(Object.assign({}, route, { mode: ds.mode }), { replace: true, keep: true });
+    case "para": case "paramode": if (!ds.id) return; ps = {}; return nav({ v: "para", id: ds.id });
     case "word": return openSheet(ds.w);
     case "sclose": return closeSheet();
     case "say": stopAll(); return speak(ds.t);
     case "fav": { let on; bumpW(ds.w, o => { o.fav = o.fav ? 0 : 1; on = o.fav; }); document.querySelectorAll(`[data-act="fav"][data-w="${CSS.escape(ds.w)}"]`).forEach(b => { b.classList.toggle("on", !!on); b.textContent = on ? "★" : "☆"; }); return; }
     case "ko": setPref("ko", pref("ko", "1") === "1" ? "0" : "1"); return rerenderMode();
     case "rate": { const L = ["0.75", "1.0", "1.25"]; setPref("rate", L[(L.indexOf(pref("rate", "1.0")) + 1) % 3]); el.textContent = pref("rate") + "×"; return; }
-    case "lplay": if (el.textContent === "❚❚") { stopAll(); el.textContent = "▶"; document.querySelectorAll("#lbMode .lb-s").forEach(e => e.classList.remove("now")); return; } return listenAll(it);
-    case "lsent": { stopAll(); ps.si = +ds.i; rerenderMode(); const s = document.querySelectorAll("#lbMode .lb-s")[ps.si]; s.classList.add("now"); speak(it.sents[ps.si].plain).then(() => s.classList.remove("now")); markMode(it.id, "listen"); return; }
+    case "lplay": if (ps.playing) return pauseListen(); return listenAll(it, ps.lpos || 0);
+    case "lstop": stopAll(); ps.playing = false; ps.lpos = 0; return rerenderMode();
+    case "lsent": { stopAll(); ps.playing = false; ps.lpos = 0; ps.si = +ds.i; rerenderMode(); const s = document.querySelectorAll("#lbMode .lb-s")[ps.si]; s.classList.add("now"); speak(it.sents[ps.si].plain).then(() => s.classList.remove("now")); markMode(it.id, "listen"); return; }
     case "srec": {
       if (rec) { stopRec().then(u => { if (u) { (ps.recs ||= {})[ps.si] = u; markMode(it.id, "shadow"); } rerenderMode(); }); return; }
       stopAll(); startRec().then(ok => { if (ok) { el.classList.add("on"); el.textContent = "■"; } }); return;
     }
     case "smine": { const u = (ps.recs || {})[ps.si]; if (u) playUrl(u); return; }
-    case "blv": ps.lv = +ds.l; ps.bres = null; ps.bval = {}; return rerenderMode();
+    case "blank": stopAll(); ps.playing = false; ps.blank = !ps.blank; ps.bres = null; ps.bval = {}; return rerenderMode();
     case "bcheck": return blankCheck(it);
     case "bretry": ps.bres = null; ps.bval = {}; return rerenderMode();
-    case "rin": ps.pick.push(+ds.i); return rerenderMode();
-    case "rout": ps.pick = ps.pick.filter(x => x !== +ds.i); return rerenderMode();
-    case "rcheck": ps.rres = ps.pick.map((x, p) => x === p); markMode(it.id, "recon", Math.round(ps.rres.filter(Boolean).length / ps.rres.length * 100)); return rerenderMode();
-    case "rreset": ps.order = null; return rerenderMode();
-    case "hint": ps.hint = !ps.hint; return rerenderMode();
-    case "rcmic": {
-      const ta = document.getElementById("lbRecite");
-      if (recogOn) { stopRecog(); ps.ctext = ta.value; return; }
-      const base = ta.value ? ta.value.trim() + " " : "";
-      if (startRecog(t => { ta.value = base + t; ps.ctext = ta.value; })) { el.classList.add("on"); el.textContent = "■ 멈추기"; }
-      return;
-    }
-    case "rccheck": {
-      stopRecog(); ps.ctext = document.getElementById("lbRecite").value;
-      if (toks(ps.ctext).length < 3) { toast("먼저 문단을 말하거나 입력해 주세요."); return; }
-      ps.cres = reciteScore(it, ps.ctext); markMode(it.id, "recite", ps.cres.total); reviewResult(it.id, ps.cres.total); rerenderMode();
-      if (ps.cres.total >= 85 && !isMem(it.id)) toast("85% 이상! 아래 '암기 완료'를 눌러 두세요.");
-      return;
-    }
+    case "slides": stopAll(); ps.playing = false; return openSlides();
+    case "slclose": stopAll(); return closeSlides();
+    case "slrev": ps.rev = true; drawSlide(); return speak(BY[route.id].sents[ps.sl].plain);
+    case "slsay": stopAll(); return speak(BY[route.id].sents[ps.sl].plain);
+    case "sl": { const n = BY[route.id].sents.length; stopAll();
+      if (ds.d === "restart") ps.sl = 0; else ps.sl = Math.max(0, Math.min(n, (ps.sl || 0) + +ds.d));
+      ps.rev = false; if (ps.sl === n) markMode(route.id, "slides"); return drawSlide(); }
     case "mem": { const on = !isMem(it.id); setMem(it.id, on); el.setAttribute("aria-pressed", on); el.textContent = on ? "✓ 암기 완료" : "암기 완료"; if (on) toast("내일 복습에서 다시 확인해요."); return; }
     case "daydone": st.daily[route.daily] = { u: Date.now(), at: today(), pid: route.id }; st.days[today()] = 1; save(); toast(`Day ${route.daily} 완료!`); return nav({ v: "home" }, { replace: true });
-    case "dayopen": ps = {}; return nav({ v: "para", id: DAYS[+ds.d - 1], mode: "listen", daily: +ds.d });
+    case "dayopen": ps = {}; return nav({ v: "para", id: DAYS[+ds.d - 1], daily: +ds.d });
     case "group": ps = {}; closeSheet(); return nav({ v: "group", gid: ds.g });
     case "wopen": ps.open = ps.open === ds.w ? null : ds.w; render(); return;
     case "quiz": qz = makeQuiz(ds.src); if (!qz) { toast("풀 문제가 없어요."); return; } return nav({ v: "quiz", src: ds.src });
@@ -511,6 +443,7 @@ function act(a, ds, el) {
   }
 }
 function onClick(e) {
+  if (e.target.matches("input,textarea")) return;
   const el = e.target.closest("[data-act]"); if (!el || el.disabled) return;
   e.preventDefault(); act(el.dataset.act, el.dataset, el);
 }
@@ -519,7 +452,7 @@ function show() {
   const box = BOX(); if (!box) return;
   if (!box._wired) {
     box._wired = 1; box.addEventListener("click", onClick);
-    box.addEventListener("input", e => { if (e.target.matches(".lb-blank .lb-in")) (ps.bval ||= {})[e.target.dataset.k] = e.target.value; else if (e.target.id === "lbRecite") ps.ctext = e.target.value; });
+    box.addEventListener("input", e => { if (e.target.matches(".lb-blank .lb-in")) (ps.bval ||= {})[e.target.dataset.k] = e.target.value; });
     box.addEventListener("keydown", e => { const s = e.target.closest('[role="button"][data-act]'); if (s && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); act(s.dataset.act, s.dataset, s); } });
     try { if (!history.state || !history.state.lab) history.replaceState(Object.assign({}, history.state || {}, { lab: route }), ""); } catch (e) {}
   }
