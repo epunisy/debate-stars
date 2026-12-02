@@ -378,3 +378,4 @@ b.lv:not([data-act]){cursor:default}
 .lb-player{flex-wrap:nowrap;gap:6px}
 .lb-player .lb-round{width:36px;height:36px}
 .lb-player .lb-round.primary{width:42px;height:42px}
+.lb-tagline{margin:2px 2px 10px;font-size:13px}

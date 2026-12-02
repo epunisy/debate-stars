@@ -200,7 +200,7 @@ function render() {
 function vHome() {
   const d = curDay(), it = BY[DAYS[Math.min(d, 60) - 1]], done = Object.keys(st.daily).length;
   const mem = P.items.filter(x => isMem(x.id)).length, due = dueParas().length + wrongWords().length;
-  return `<div class="lb-hero"><h1 class="lb-title">Language Lab</h1><p class="lb-sub">Master the Language of Persuasion.</p></div>
+  return `<p class="lb-sub lb-tagline">Master the Language of Persuasion.</p>
   <button type="button" class="lb-dcard" data-act="go" data-v="daily">
     <span class="lb-dhead"><span>오늘의 문단</span><span>${d > 60 ? "완주" : "DAY " + d + " / 60"}</span></span>
     <span class="lb-dtitle">${d > 60 ? "60일 과정을 마쳤어요" : `#${pad(it.n)} ${esc(it.topic)}`}</span>
