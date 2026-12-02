@@ -513,10 +513,9 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
 });
 
 /* 디베이트 무대는 별도 페이지(stage.html)를 탭 안에 띄움 — 쉐도잉 목록과 아래 버튼 줄은 숨김 */
-/* 대회 소식: data/news.json을 하루에 한 번만 받아 와서 휴대폰에 저장해 두고, 같은 날엔 저장본을 씀 */
+/* 대회 소식: 열 때마다 data/news.json 최신본을 받고, 인터넷이 안 되면 휴대폰 저장본을 씀 */
 function today(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
-async function getNews(){
-  try{ const c=JSON.parse(load("news")||"null"); if(c && c.day===today() && c.data) return c.data; }catch(e){}
+async function getNews(){ /* 항상 최신을 먼저 받고, 안 되면(오프라인) 저장본 */
   try{ const r=await fetch("data/news.json",{cache:"no-store"}); if(!r.ok) throw 0; const data=await r.json(); store("news",JSON.stringify({day:today(),data})); return data; }
   catch(e){ try{ const c=JSON.parse(load("news")||"null"); if(c&&c.data) return c.data; }catch(_){} return null; }
 }
