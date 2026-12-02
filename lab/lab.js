@@ -256,10 +256,10 @@ function mPara(it) {
     <button type="button" class="lb-tg" data-act="ko" aria-pressed="${ko}">한글</button>
     <button type="button" class="lb-tg" data-act="blank" aria-pressed="${bl}">빈칸</button>
     <span class="lb-sp"></span>
-    <button type="button" class="lb-round lb-rec" data-act="srec" aria-label="따라 말하며 녹음" ${si < 0 ? "disabled" : ""}>●</button>
+    <button type="button" class="lb-round lb-rec" data-act="srec" aria-label="${si < 0 ? "1번" : si + 1 + "번"} 문장 따라 녹음">●</button>
     <button type="button" class="lb-round" data-act="smine" aria-label="내 녹음 듣기" title="내 녹음 듣기" ${mine ? "" : "disabled"}>▷</button>
   </div>
-  <p class="lb-hint">${paused ? `${cur + 1}번째 문장에서 일시정지 · ▶ 이어 듣기` : bl ? "굵은 어휘 자리 채우기 · 첫 글자 힌트" : "문장 터치: 듣기 · ●: 따라 녹음 · ▷: 내 녹음 · 굵은 단어: 뜻"}</p>
+  <p class="lb-hint">${paused ? `${cur + 1}번째 문장에서 일시정지 · ▶ 이어 듣기` : bl ? "굵은 어휘 자리 채우기 · 첫 글자 힌트" : "문장 터치: 듣기·선택 · ●: 선택한 문장 따라 녹음(처음엔 1번) · ▷: 내 녹음 · 굵은 단어: 뜻"}</p>
   <div class="lb-para${bl ? " lb-gapped" : ""}">${it.sents.map((s, i) => `<div class="lb-s lb-tap${i === cur ? " now" : i === si ? " sel" : ""}" data-act="lsent" data-i="${i}" role="button" tabindex="0">${roleTag(s.role)}<p class="lb-en${bl ? " lb-blank" : ""}" lang="en">${sent(s)}</p>${ko ? `<p class="lb-ko">${esc(s.ko)}</p>` : ""}</div>`).join("")}</div>
   ${bl ? `<div class="lb-actions">${res ? `<span class="lb-score">${sc}%</span><button type="button" class="lb-btn" data-act="bretry">다시</button>` : `<button type="button" class="lb-btn primary" data-act="bcheck">확인</button>`}</div>` : ""}`;
 }
@@ -421,8 +421,10 @@ function act(a, ds, el) {
     case "lstop": stopAll(); ps.playing = false; ps.lpos = 0; return rerenderMode();
     case "lsent": { stopAll(); ps.playing = false; ps.lpos = 0; ps.si = +ds.i; rerenderMode(); const s = document.querySelectorAll("#lbMode .lb-s")[ps.si]; s.classList.add("now"); speak(it.sents[ps.si].plain).then(() => s.classList.remove("now")); markMode(it.id, "listen"); return; }
     case "srec": {
+      if (ps.si == null || ps.si < 0) { ps.si = ps.playing || ps.lpos ? ps.lpos || 0 : 0; ps.playing = false; }
       if (rec) { stopRec().then(u => { if (u) { (ps.recs ||= {})[ps.si] = u; markMode(it.id, "shadow"); } rerenderMode(); }); return; }
-      stopAll(); startRec().then(ok => { if (ok) { el.classList.add("on"); el.textContent = "■"; } }); return;
+      stopAll(); ps.playing = false; rerenderMode(); const b = document.querySelector('#lbMode [data-act="srec"]');
+      startRec().then(ok => { if (ok && b) { b.classList.add("on"); b.textContent = "■"; } }); return;
     }
     case "smine": { const u = (ps.recs || {})[ps.si]; if (u) playUrl(u); return; }
     case "blank": stopAll(); ps.playing = false; ps.blank = !ps.blank; ps.bres = null; ps.bval = {}; return rerenderMode();
