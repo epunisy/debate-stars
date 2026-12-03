@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "note": "슬라이드 사진: 문장 뜻에 맞춘 사진 1장씩 (Openverse CC0/PDM/CC BY). by·lic·url = 출처 표시",
  "items": {
   "pm01": {
@@ -404,9 +404,9 @@
     },
     {
      "img": "lab/img/pm15-1.jpg",
-     "by": "USFWS Headquarters",
-     "lic": "by",
-     "url": "https://www.flickr.com/photos/50838842@N06/8080507529"
+     "by": "NOAA's National Ocean Service",
+     "lic": "pdm",
+     "url": "https://www.flickr.com/photos/40322276@N04/4009428396"
     },
     {
      "img": "lab/img/pm15-2.jpg",
