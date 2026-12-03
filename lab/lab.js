@@ -298,13 +298,10 @@ function slideHTML(it) {
     <div class="lb-sl-dots">${it.sents.map((x, j) => `<i class="${j < i ? "done" : j === i ? "cur" : ""}"></i>`).join("")}</div>
     ${sl ? `<figure class="lb-sl-pic"><img src="${esc(sl.img)}" alt="" loading="eager"><figcaption><a href="${esc(sl.url)}" target="_blank" rel="noopener">${sl.by ? "Photo: " + esc(sl.by) : "Photo"}${sl.lic === "by" ? " · CC BY" : ""}</a></figcaption></figure>` : ""}
     <div class="lb-sl-role">${esc(s.role)}<small>${esc((P.roleKo || {})[s.role] || "")}</small></div>
-    ${ps.slko ? `<p class="lb-sl-ko">${esc(s.ko)}</p>` : ""}
     <div class="lb-sl-words">${vocab.map(t => `<span lang="en">${esc(t.w)}</span>`).join("")}</div>
-    ${shown ? `<p class="lb-sl-en" lang="en">${sentHTML(s)}</p>` : `<p class="lb-sl-hide">영어로 말한 뒤 확인</p>`}
+    ${shown ? `<div class="lb-sl-ans"><p class="lb-sl-en" lang="en">${sentHTML(s)}<button type="button" class="lb-sl-say" data-act="slsay" aria-label="영어 듣기">${SPK}</button></p><p class="lb-sl-ko">${esc(s.ko)}</p></div>` : `<button type="button" class="lb-sl-hide" data-act="slrev">영어로 말한 뒤 확인</button>`}
     <div class="lb-sl-nav">
       <button type="button" class="lb-round" data-act="sl" data-d="-1" aria-label="이전" ${i ? "" : "disabled"}>←</button>
-      <button type="button" class="lb-pill" data-act="slko" aria-pressed="${!!ps.slko}">한글</button>
-      ${shown ? `<button type="button" class="lb-pill" data-act="slsay">${SPK}</button>` : `<button type="button" class="lb-pill lb-primary-pill" data-act="slrev">영어 보기</button>`}
       <button type="button" class="lb-round primary" data-act="sl" data-d="1" aria-label="다음">→</button>
     </div>
   </div>`;
@@ -433,7 +430,6 @@ function act(a, ds, el) {
     case "slides": stopAll(); ps.playing = false; return openSlides();
     case "slclose": stopAll(); return closeSlides();
     case "slrev": ps.rev = true; return drawSlide();
-    case "slko": ps.slko = !ps.slko; return drawSlide();
     case "slsay": stopAll(); return speak(BY[route.id].sents[ps.sl].plain);
     case "sl": { const n = BY[route.id].sents.length; stopAll();
       if (ds.d === "restart") ps.sl = 0; else ps.sl = Math.max(0, Math.min(n, (ps.sl || 0) + +ds.d));
