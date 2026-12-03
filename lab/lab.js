@@ -299,7 +299,7 @@ function slideHTML(it) {
     ${sl ? `<figure class="lb-sl-pic"><img src="${esc(sl.img)}" alt="" loading="eager"><figcaption><a href="${esc(sl.url)}" target="_blank" rel="noopener">${sl.by ? "Photo: " + esc(sl.by) : "Photo"}${sl.lic === "by" ? " · CC BY" : ""}</a></figcaption></figure>` : ""}
     <div class="lb-sl-role">${esc(s.role)}<small>${esc((P.roleKo || {})[s.role] || "")}</small></div>
     <div class="lb-sl-words">${vocab.map(t => `<span lang="en">${esc(t.w)}</span>`).join("")}</div>
-    ${shown ? `<div class="lb-sl-ans"><p class="lb-sl-en" lang="en">${sentHTML(s)}<button type="button" class="lb-sl-say" data-act="slsay" aria-label="영어 듣기">${SPK}</button></p><p class="lb-sl-ko">${esc(s.ko)}</p></div>` : `<button type="button" class="lb-sl-hide" data-act="slrev"><span class="lb-sl-hko">${esc(s.ko)}</span><small>영어로 말한 뒤 터치</small></button>`}
+    ${shown ? `<div class="lb-sl-ans"><p class="lb-sl-en" lang="en">${sentHTML(s)}<button type="button" class="lb-sl-say" data-act="slsay" aria-label="영어 듣기">${SPK}</button></p></div>` : `<button type="button" class="lb-sl-hide" data-act="slrev"><span class="lb-sl-hko">${esc(s.ko)}</span><small>영어로 말한 뒤 터치</small></button>`}
     <div class="lb-sl-nav">
       <button type="button" class="lb-round" data-act="sl" data-d="-1" aria-label="이전" ${i ? "" : "disabled"}>←</button>
       <button type="button" class="lb-round primary" data-act="sl" data-d="1" aria-label="다음">→</button>
