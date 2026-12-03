@@ -358,7 +358,7 @@ b.lv:not([data-act]){cursor:default}
 .lb-sl-dots i{flex:1;height:4px;border-radius:2px;background:var(--line)}
 .lb-sl-dots i.done{background:var(--accent);opacity:.45}
 .lb-sl-dots i.cur{background:var(--accent)}
-.lb-sl-role{margin-top:auto;font:800 clamp(28px,8vw,40px)/1.05 var(--display);color:var(--accent);display:flex;flex-direction:column;gap:4px}
+.lb-sl-role{margin-top:auto;font:800 clamp(28px,8vw,40px)/1.05 var(--display);color:var(--accent);display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
 .lb-sl-role small{font:600 15px var(--body);color:var(--muted)}
 .lb-sl-ko{margin:4px 0 0;font-size:17px;line-height:1.55}
 .lb-sl-words{display:flex;flex-wrap:wrap;gap:6px}

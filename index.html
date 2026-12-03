@@ -218,7 +218,7 @@ body.stage-live .wrap{padding-top:8px}
     <button role="tab" aria-selected="false" data-tab="match" id="matchTab" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l10 10"/><path d="M4 4h3l9 9"/><path d="M13 17l4-4"/><path d="M16 16l3 3"/><path d="M20 4L10 14"/><path d="M20 4h-3l-9 9"/><path d="M11 17l-4-4"/><path d="M8 16l-3 3"/></svg><span>토론배틀</span></button>
     <button role="tab" aria-selected="false" data-tab="news"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5"/><path d="M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4"/><path d="M8.5 20h7l-1-3h-5z"/></svg><span>대회정보</span></button>
   </div>
-  <div class="divseg" id="divBox" hidden role="group" aria-label="부문"><button type="button" data-div="m33">중등부 3:3</button><button type="button" data-div="e44">초등부 4:4</button><span id="divNote"></span></div>
+  <div class="divseg" id="divBox" hidden role="group" aria-label="부문"><button type="button" data-div="m33">중등부 3:3</button><button type="button" data-div="e44">초등부 4:4</button><button type="button" id="phrJump">핵심 문구 30</button><span id="divNote"></span></div>
   <div class="topicpick" id="topicBox" hidden>
     <p class="motion" id="motion"></p><span class="caret" aria-hidden="true">▼</span>
     <select id="topic" aria-label="토론 주제 고르기"></select>
@@ -352,8 +352,8 @@ async function loadAudio(){
   catch(e){ showWarn("음성 정보를 불러오지 못했어요. 새로고침해 주세요."); }
 }
 
-function syncDiv(){ document.querySelectorAll("#divBox button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.div===div)); $("divNote").textContent = div==="e44" ? "4번 선수가 마무리 발언만 해요" : "1번 선수가 마무리 발언까지 해요"; }
-document.querySelectorAll("#divBox button").forEach(b=>b.onclick=()=>{ if(div===b.dataset.div) return; div=b.dataset.div; store("div",div); openDoc(); });
+function syncDiv(){ document.querySelectorAll("#divBox button[data-div]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.div===div)); $("divNote").textContent = div==="e44" ? "4번 선수가 마무리 발언만 해요" : "1번 선수가 마무리 발언까지 해요"; }
+document.querySelectorAll("#divBox button[data-div]").forEach(b=>b.onclick=()=>{ if(div===b.dataset.div) return; div=b.dataset.div; store("div",div); openDoc(); });
 function render(){
   const list=$("list"); list.innerHTML=""; flat=[]; secs=[];
   const done = new Set(JSON.parse(load("done_"+docId())||"[]"));
@@ -504,6 +504,7 @@ $("more").onclick=()=>{ const open=$("morePanel").hidden; $("morePanel").hidden=
 
 /* Language Lab ↔ 기존 표현 학습(토론 핵심 문구) 전환 — lab/lab.js 가 부름 */
 window.labSetView=v=>{ labView=v==="phrases"?"phrases":"lab"; showTab(); scrollTo(0,0); };
+$("phrJump").onclick=()=>{ const t=document.querySelector('.tabs [data-tab="phrases"]'); if(tab!=="phrases") t.click(); if(window.Lab&&Lab.openPhrases) Lab.openPhrases(); else window.labSetView("phrases"); };
 $("phrBackBtn").onclick=()=>{ if(window.Lab) Lab.back(); else window.labSetView("lab"); };
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
   if(b.dataset.tab===tab){ if(tab==="phrases" && window.Lab){ if(labView==="phrases") Lab.back(); else Lab.goHome(); } return; }

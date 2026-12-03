@@ -463,6 +463,6 @@ function show() {
   if (route.v === "phrases") route = { v: "home" };
   render();
 }
-window.Lab = { show, stopAll, back, goHome() { if (route.v !== "home") nav({ v: "home" }); else scrollTop(); } };
+window.Lab = { show, stopAll, back, openPhrases() { if (route.v !== "phrases") nav({ v: "phrases" }); }, goHome() { if (route.v !== "home") nav({ v: "home" }); else scrollTop(); } };
 if (visible()) show();
 })();
