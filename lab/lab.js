@@ -248,7 +248,7 @@ function mPara(it) {
     return `<span class="lb-bw"><input class="lb-in${r ? (r.ok ? " ok" : " no") : ""}" data-k="${n}" style="width:${t.w.length + 2}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빈칸 ${n + 1}" placeholder="${esc(t.w[0])}…" value="${esc(r ? r.val : (ps.bval || {})[n] || "")}" ${res ? "readonly" : ""}>${r && !r.ok ? `<small class="lb-ans">${esc(t.w)}</small>` : ""}</span>`;
   }).join("");
   const sc = res ? Math.round(res.filter(r => r.ok).length / res.length * 100) : 0;
-  const cur = playing || paused ? ps.lpos : -1;
+  const cur = playing && ps.one ? si : playing || paused ? ps.lpos : -1;
   return `<div class="lb-player">
     <button type="button" class="lb-round primary" data-act="lplay" aria-label="${playing ? "일시정지" : paused ? "이어 듣기" : "전체 듣기"}">${playing ? "❚❚" : "▶"}</button>
     ${playing || paused ? `<button type="button" class="lb-round" data-act="lstop" aria-label="처음으로">■</button>` : ""}
@@ -264,7 +264,7 @@ function mPara(it) {
   ${bl ? `<div class="lb-actions">${res ? `<span class="lb-score">${sc}%</span><button type="button" class="lb-btn" data-act="bretry">다시</button>` : `<button type="button" class="lb-btn primary" data-act="bcheck">확인</button>`}</div>` : ""}`;
 }
 async function listenAll(it, from) {
-  stopAll(); const id = run; ps.playing = true; ps.si = -1; ps.lpos = from; rerenderMode();
+  stopAll(); const id = run; ps.playing = true; ps.one = false; ps.si = -1; ps.lpos = from; rerenderMode();
   for (let i = from; i < it.sents.length; i++) {
     if (id !== run) return;
     ps.lpos = i;
@@ -275,7 +275,7 @@ async function listenAll(it, from) {
   ps.playing = false; ps.lpos = 0; rerenderMode();
   markMode(it.id, "listen");
 }
-function pauseListen() { stopAll(); ps.playing = false; rerenderMode(); }
+function pauseListen() { stopAll(); ps.playing = false; if (ps.one) { ps.one = false; ps.lpos = 0; } rerenderMode(); }
 
 function blankCheck(it) {
   const ans = []; it.sents.forEach(s => s.toks.forEach(t => { if (t.id) ans.push({ ans: t.w, id: t.id }); }));
@@ -418,8 +418,8 @@ function act(a, ds, el) {
     case "ko": setPref("ko", pref("ko", "1") === "1" ? "0" : "1"); return rerenderMode();
     case "rate": { const L = ["0.75", "1.0", "1.25"]; setPref("rate", L[(L.indexOf(pref("rate", "1.0")) + 1) % 3]); el.textContent = pref("rate") + "×"; return; }
     case "lplay": if (ps.playing) return pauseListen(); return listenAll(it, ps.lpos || 0);
-    case "lstop": stopAll(); ps.playing = false; ps.lpos = 0; return rerenderMode();
-    case "lsent": { stopAll(); ps.playing = false; ps.lpos = 0; ps.si = +ds.i; rerenderMode(); const s = document.querySelectorAll("#lbMode .lb-s")[ps.si]; s.classList.add("now"); speak(it.sents[ps.si].plain).then(() => s.classList.remove("now")); markMode(it.id, "listen"); return; }
+    case "lstop": stopAll(); ps.playing = false; ps.one = false; ps.lpos = 0; return rerenderMode();
+    case "lsent": { stopAll(); const id = run; ps.playing = true; ps.one = true; ps.lpos = 0; ps.si = +ds.i; rerenderMode(); speak(it.sents[ps.si].plain).then(() => { if (id !== run) return; ps.playing = false; ps.one = false; rerenderMode(); }); markMode(it.id, "listen"); return; }
     case "srec": {
       if (ps.si == null || ps.si < 0) { ps.si = ps.playing || ps.lpos ? ps.lpos || 0 : 0; ps.playing = false; }
       if (rec) { stopRec().then(u => { if (u) { (ps.recs ||= {})[ps.si] = u; markMode(it.id, "shadow"); } rerenderMode(); }); return; }
